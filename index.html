@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simran Maurya, Data Analyst</title>
-<meta name="description" content="Simran Maurya is a data analyst at Google in Bengaluru. She turns raw data into dashboards, models and stories.">
-<meta property="og:title" content="Simran Maurya, Data Analyst">
+<title>Simran, Data Analyst</title>
+<meta name="description" content="Simran is a data analytics apprentice at Google in Bengaluru. She turns raw data into dashboards, models and stories.">
+<meta property="og:title" content="Simran, Data Analyst">
 <meta property="og:description" content="Data analyst at Google. Python, SQL, machine learning, Power BI and Tableau. Engineer turned data storyteller.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -179,7 +179,7 @@ section.block{padding:96px 0 40px}
 @media (max-width:620px){.grid{grid-template-columns:1fr}}
 
 /* game */
-.game{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;background:var(--panel);border:2.5px solid var(--ink);border-radius:26px;padding:30px;box-shadow:8px 8px 0 var(--sun)}
+.game{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;background:var(--panel);border:2.5px solid var(--ink);border-radius:26px;padding:30px;box-shadow:8px 8px 0 var(--violet)}
 .game canvas{width:100%;height:300px;display:block}
 .ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:10px}
 .ctrl label{font-weight:700}
@@ -192,6 +192,71 @@ input[type=range]{width:100%;accent-color:var(--violet);height:30px}
 .msg{font:700 18px/1.35 var(--display);min-height:3.2em}
 .rules{color:var(--muted);font-size:15px}
 @media (max-width:900px){.game{grid-template-columns:1fr;padding:20px}.score{grid-template-columns:1fr 1fr}.score .msg,.score .rules,.score .btn{grid-column:1/-1}}
+
+/* google case */
+.gcase{box-shadow:8px 8px 0 var(--violet)}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.ctabs button,.atabs button{border:2px solid var(--ink);background:var(--panel);border-radius:12px;padding:7px 12px;font-weight:700;font-size:14.5px;cursor:pointer}
+.ctabs button[aria-selected=true]{background:var(--violet);color:#fff}
+#case-text h4{font:700 19px/1.3 var(--display);margin-bottom:8px}
+#case-text ul{list-style:none;display:grid;gap:8px;margin:10px 0}
+#case-text li{padding-left:24px;position:relative;color:var(--muted)}
+#case-text li::before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:11px;border-radius:3px;background:var(--violet);transform:rotate(45deg)}
+#case-text .sk{font-size:14px;font-weight:600}
+.gviz{background:var(--term);color:var(--term-ink);border-radius:20px;padding:22px;border:2.5px solid var(--ink);align-self:start}
+.gviz h5{font:700 15px var(--display);margin-bottom:14px;opacity:.9}
+.hbar{display:grid;grid-template-columns:118px 1fr 74px;gap:10px;align-items:center;margin-bottom:12px;font-size:14px}
+.hbar .track2{height:26px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+.hbar .fill{height:100%;border-radius:8px;width:0;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+.hbar b{font:700 15px var(--display);text-align:right}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.kpi{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.07)}
+.kpi strong{display:block;font:800 24px/1.1 var(--display)}
+.kpi span{font-size:13px;opacity:.75}
+.vnote{font-size:12.5px;opacity:.65;margin-top:12px}
+.gh{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--violet)}
+.tile.extra{display:none} body.all-tiles .tile.extra{display:block}
+
+/* arcade */
+.atabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.atabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel{display:none} .panel.on{display:block}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ghead h3{font:800 24px/1.2 var(--display)}
+.ghead p{color:var(--muted);max-width:40em;margin-top:6px}
+.ghead .src{font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.box{background:var(--panel);border:2.5px solid var(--ink);border-radius:26px;padding:28px}
+.box.sh-pink{box-shadow:8px 8px 0 var(--pink)} .box.sh-teal{box-shadow:8px 8px 0 var(--teal)} .box.sh-violet{box-shadow:8px 8px 0 var(--violet)} .box.sh-sun{box-shadow:8px 8px 0 var(--sun)}
+.alarm svg{width:100%;height:auto;display:block}
+.agrid{display:grid;grid-template-columns:1.3fr .7fr;gap:28px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.tally div{border-radius:16px;padding:12px 14px;border:2px solid var(--ink);background:var(--c);color:var(--on)}
+.tally span{font-size:13px;font-weight:700;opacity:.85}
+.tally strong{display:block;font:800 26px/1.1 var(--display)}
+.tally .wide{grid-column:1/-1}
+.defs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.defs button{border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;background:var(--panel);cursor:pointer}
+.defs button[aria-pressed=true]{background:var(--teal);color:#10202a}
+.sqlbox{background:var(--term);color:var(--term-ink);border-radius:14px;padding:14px 16px;font:400 13.5px/1.6 var(--mono);margin:12px 0;white-space:pre-wrap}
+.sqlbox .k{color:var(--pink)} .sqlbox .n{color:var(--sun)}
+.ctab{width:100%;border-collapse:collapse;font-size:14.5px}
+.ctab th{text-align:left;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:2px solid var(--ink)}
+.ctab td{padding:7px 8px;border-bottom:1px solid var(--line);transition:background .25s}
+.ctab tr.hit td{background:color-mix(in srgb,var(--teal) 28%,transparent)}
+.ctab td.hl{font-weight:700}
+.answers{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.answers span{border-radius:12px;padding:8px 12px;font-weight:700;background:var(--c);color:var(--on)}
+.sorter{max-width:720px;margin:0 auto;text-align:center}
+.sorter .prog{font-weight:700;color:var(--muted);font-size:14px}
+.scard{margin:16px auto 20px;padding:30px 26px;border-radius:22px;border:2.5px solid var(--ink);background:var(--bg);font:700 clamp(19px,2.2vw,24px)/1.35 var(--display);min-height:130px;display:grid;place-items:center;box-shadow:6px 6px 0 var(--ink)}
+.scard.pop{animation:pop .35s}
+@keyframes pop{from{transform:scale(.92) rotate(-2deg);opacity:.3}}
+.sbtns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.sbtns .btn{min-width:150px;justify-content:center}
+.sbtns .btn[disabled]{opacity:.45;cursor:default;transform:none}
+.why{min-height:3.4em;margin-top:16px;font-size:16px}
+.why b.ok{color:var(--teal)} .why b.no{color:var(--pink)}
+@media (max-width:900px){.agrid{grid-template-columns:1fr}.box{padding:18px}}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -210,7 +275,8 @@ input[type=range]{width:100%;accent-color:var(--violet);height:30px}
 .cert span{font-size:13.5px;color:var(--muted)}
 
 /* writing */
-.posts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:960px){.posts{grid-template-columns:1fr 1fr}}
 .post{display:block;text-decoration:none;padding:28px;border-radius:24px;background:var(--panel);border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--c);transition:transform .15s,box-shadow .15s}
 .post:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--c)}
 .post .react{font-weight:700;color:var(--c);font-size:15px}
@@ -240,7 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Simran</a>
   <a class="link" href="#journey">Journey</a>
   <a class="link" href="#projects">Projects</a>
-  <a class="link" href="#play">Play</a>
+  <a class="link" href="#play">Arcade</a>
   <a class="link" href="#contact">Contact</a>
   <button class="theme" id="theme">Dark mode</button>
 </nav></div></header>
@@ -249,7 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="wrap">
   <section class="hero">
     <div>
-      <p class="hi">Hi, I'm Simran Maurya 👋 <span class="pill"><span class="dot"></span>Data analyst at Google</span></p>
+      <p class="hi">Hi, I'm Simran 👋 <span class="pill"><span class="dot"></span>Data Analytics Apprentice at Google</span></p>
       <h1 class="bars" aria-label="I turn raw data into dashboards, models and stories.">
         <span class="c-violet" style="--i:0" aria-hidden="true">I turn raw data</span>
         <span class="c-teal" style="--i:1" aria-hidden="true">into dashboards,</span>
@@ -262,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="lead">These four colours carry through the whole page, so you can see at a glance what kind of work each thing is.</p>
       <div class="actions">
         <a class="btn primary" href="#contact">Say hello</a>
-        <a class="btn plain" href="#play">Play the ML game</a>
+        <a class="btn plain" href="#play">Play the data arcade</a>
       </div>
     </div>
 
@@ -288,10 +354,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <div class="sec-head" style="margin-bottom:22px"><span class="tag c-sun">About me</span><h2>Engineer by training, storyteller by choice.</h2></div>
     <p>I started in electrical engineering with an M.Tech in power electronics from MIT Manipal. At Philips I moved from simulating hardware to building the dashboards the team used to decide things. I liked that part best, so I made it my job.</p>
-    <p class="soft">Since then I've built ML models at Intellipaat and now analyse data at Google. I also write about machine learning in plain words for people who are just starting out.</p>
+    <p class="soft">Since then I've built ML models at Intellipaat and now work on Search and AI safety data at Google. I also write about machine learning in plain words for people who are just starting out.</p>
   </div>
   <div class="stickers" id="stickers">
-    <div class="sticker c-violet" style="left:4%;top:6%;rotate:-6deg"><strong>Google</strong><span>Data analyst, Bengaluru</span></div>
+    <div class="sticker c-violet" style="left:4%;top:6%;rotate:-6deg"><strong>Google</strong><span>Trust &amp; Safety analytics</span></div>
     <div class="sticker c-pink" style="left:46%;top:0;rotate:5deg"><strong>GATE</strong><span>Qualified engineer</span></div>
     <div class="sticker c-teal" style="left:12%;top:44%;rotate:4deg"><strong class="tnum">3,100+</strong><span>LinkedIn followers</span></div>
     <div class="sticker c-sun" style="left:52%;top:50%;rotate:-4deg"><strong>2 degrees</strong><span>M.Tech + PG in data science</span></div>
@@ -300,13 +366,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="block" id="journey"><div class="wrap">
-  <div class="sec-head"><span class="tag c-teal">Journey</span><h2>Eleven years, one timeline.</h2><p>Each bar is coloured by the kind of work. Watch it move from yellow (engineering) to teal, pink and violet (data). Select a bar to read more.</p></div>
+  <div class="sec-head"><span class="tag c-teal">Journey</span><h2>Eleven years, one timeline.</h2><p>Each bar is coloured by the kind of work. Watch it move from yellow (engineering) to teal, pink and violet (data). Striped bars are breaks, and they're part of the story too. Select any bar to read more.</p></div>
   <div class="tl"><svg id="timeline"></svg></div>
   <div class="detail" aria-live="polite" id="detail"><div class="when" id="d-when"></div><ul id="d-list"></ul></div>
 </div></section>
 
 <section class="block" id="projects"><div class="wrap">
-  <div class="sec-head"><span class="tag c-pink">Projects</span><h2>Things I've built.</h2><p>Filter by colour to see one kind of work.</p></div>
+  <div class="sec-head"><span class="tag c-pink">Projects</span><h2>Things I've built.</h2><p>From safety analytics at Google to Kaggle notebooks. Filter by colour to see one kind of work.</p></div>
   <div class="filters" role="group" aria-label="Filter projects">
     <button aria-pressed="true" data-f="all">All</button>
     <button class="c-violet" aria-pressed="false" data-f="violet">Analysis</button>
@@ -315,6 +381,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <button class="c-sun" aria-pressed="false" data-f="sun">Engineering</button>
   </div>
 
+
+  <article class="feature gcase c-violet" data-cat="violet">
+    <div>
+      <span class="ttag">Analysis · Google</span>
+      <h3>Keeping Search and AI safe, with data</h3>
+      <p>At Google I'm a Data Analytics Apprentice in Multimodal Trust &amp; Safety, working on Search and AI features. I test safety classifiers at scale, find where they go wrong and turn that into fixes. Pick a case study.</p>
+      <div class="ctabs" role="tablist" aria-label="Google case studies">
+        <button role="tab" aria-selected="true" data-case="0">🗳️ Election sweep</button>
+        <button role="tab" aria-selected="false" data-case="1">🔍 Error analysis</button>
+        <button role="tab" aria-selected="false" data-case="2">🖼️ Multimodal &amp; AI raters</button>
+      </div>
+      <div id="case-text" aria-live="polite"></div>
+    </div>
+    <div class="gviz"><div id="case-viz"></div></div>
+  </article>
   <article class="feature c-pink" data-cat="pink">
     <div>
       <span class="ttag">Machine learning · featured</span>
@@ -328,6 +409,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li><b>5</b>Evaluated its predictions on the held-out test set</li>
       </ol>
       <p class="tools"><b>Tools:</b> Python, Pandas, scikit-learn, TensorFlow, Keras, Matplotlib</p>
+      <p class="tools" style="margin-top:10px"><a class="gh" href="https://github.com/simran0109/StressLevelDetection" target="_blank" rel="noopener">See the notebook on GitHub</a></p>
     </div>
     <div class="monitor">
       <div class="seg" role="group" aria-label="Simulated state">
@@ -345,38 +427,106 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </article>
 
   <div class="grid" id="tiles"></div>
+  <div style="text-align:center;margin-top:28px"><button class="btn plain" id="moreTiles">Show all projects</button></div>
 </div></section>
 
 <section class="block" id="play"><div class="wrap">
-  <div class="sec-head"><span class="tag c-violet">Play</span><h2>Can you train a model in 5 steps?</h2><p>Gradient descent walks down a loss curve to find the best weight. The learning rate sets how big each step is. Pick one and press Train. Get the ball into the valley in 5 steps or fewer.</p></div>
-  <div class="game">
-    <div>
-      <canvas id="gd" role="img" aria-label="Gradient descent on a loss curve"></canvas>
-      <div class="ctrl">
-        <label for="lr">Learning rate</label>
-        <input type="range" id="lr" min="0.02" max="1.04" step="0.01" value="0.08">
-        <output id="lrv" for="lr" class="tnum">0.08</output>
+  <div class="sec-head"><span class="tag c-violet">Play</span><h2>The data arcade.</h2><p>Each game turns one of my LinkedIn explainers into something you can try. Pick one.</p></div>
+  <div class="atabs" role="tablist" aria-label="Games">
+    <button role="tab" aria-selected="true" data-g="g1">🎯 Learning rate</button>
+    <button role="tab" aria-selected="false" data-g="g2">🚨 Smoke alarm</button>
+    <button role="tab" aria-selected="false" data-g="g3">🧮 Define "active"</button>
+    <button role="tab" aria-selected="false" data-g="g4">🤖 Ask or run?</button>
+    <button role="tab" aria-selected="false" data-g="g5">📊 Power BI or Tableau?</button>
+    <button role="tab" aria-selected="false" data-g="g6">🧠 Predict, create or act?</button>
+  </div>
+
+  <div class="panel on" id="g1" role="tabpanel">
+    <div class="ghead"><div><h3>Can you train a model in 5 steps?</h3><p>Gradient descent walks down a loss curve. The learning rate sets the step size. Get the ball into the valley in 5 steps or fewer.</p></div><span class="src">From my post with 395 reactions</span></div>
+    <div class="game">
+      <div>
+        <canvas id="gd" role="img" aria-label="Gradient descent on a loss curve"></canvas>
+        <div class="ctrl">
+          <label for="lr">Learning rate</label>
+          <input type="range" id="lr" min="0.02" max="1.04" step="0.01" value="0.08">
+          <output id="lrv" for="lr" class="tnum">0.08</output>
+        </div>
+      </div>
+      <div class="score">
+        <div class="card c-violet"><span>Steps this run</span><strong class="tnum" id="steps">0</strong></div>
+        <div class="card c-sun"><span>Your best</span><strong class="tnum" id="best">–</strong></div>
+        <p class="msg" id="msg" aria-live="polite">Pick a learning rate and press Train.</p>
+        <button class="btn primary" id="train" style="justify-content:center">Train the model</button>
       </div>
     </div>
-    <div class="score">
-      <div class="card c-violet"><span>Steps this run</span><strong class="tnum" id="steps">0</strong></div>
-      <div class="card c-sun"><span>Your best</span><strong class="tnum" id="best">–</strong></div>
-      <p class="msg" id="msg" aria-live="polite">Pick a learning rate and press Train.</p>
-      <button class="btn primary" id="train" style="justify-content:center">Train the model</button>
-      <p class="rules">This game comes from my most-read LinkedIn post, on learning rate, which got 395 reactions.</p>
+  </div>
+
+  <div class="panel" id="g2" role="tabpanel">
+    <div class="ghead"><div><h3>Tune the smoke alarm</h3><p>Each dot is an event with a smoke score. 🔥 Pink dots are real fires and 🍞 teal dots are burnt toast. Everything right of the line sets off the alarm. A missed fire costs 5 points and a false alarm costs 1. Find the lowest total cost.</p></div><span class="src">From my post "False positive vs false negative"</span></div>
+    <div class="box sh-pink agrid alarm">
+      <div>
+        <svg id="alarmSvg" viewBox="0 0 640 230" role="img" aria-label="Events plotted by smoke score with an alarm threshold"></svg>
+        <div class="ctrl"><label for="thr">Alarm threshold</label><input type="range" id="thr" min="5" max="95" step="1" value="50"><output id="thrv" class="tnum">50</output></div>
+      </div>
+      <div class="tally">
+        <div class="c-teal"><span>Fires caught</span><strong class="tnum" id="tp">0</strong></div>
+        <div class="c-pink"><span>Fires missed (FN)</span><strong class="tnum" id="fn">0</strong></div>
+        <div class="c-sun"><span>Toast alarms (FP)</span><strong class="tnum" id="fp">0</strong></div>
+        <div class="c-violet"><span>Total cost</span><strong class="tnum" id="cost">0</strong></div>
+        <p class="msg wide" id="amsg" style="border:0;background:none;color:var(--ink);padding:4px 0" aria-live="polite"></p>
+      </div>
     </div>
+  </div>
+
+  <div class="panel" id="g3" role="tabpanel">
+    <div class="ghead"><div><h3>How many customers are "active"?</h3><p>Same table, same question. Pick a definition and a time window, then watch the answer change. That's why a metric needs one written rule.</p></div><span class="src">From my post "Same question, two answers"</span></div>
+    <div class="box sh-teal agrid">
+      <div>
+        <div class="defs" role="group" aria-label="Definition of active">
+          <button aria-pressed="true" data-d="last_login">Logged in</button>
+          <button aria-pressed="false" data-d="last_order">Bought something</button>
+          <button aria-pressed="false" data-d="last_payment">Paid</button>
+        </div>
+        <div class="ctrl" style="margin:0 0 8px"><label for="win">Window</label><input type="range" id="win" min="15" max="120" step="15" value="90"><output id="winv" class="tnum">90 days</output></div>
+        <table class="ctab" id="ctab"></table>
+      </div>
+      <div>
+        <div class="sqlbox" id="sqlv"></div>
+        <div class="tally"><div class="c-teal wide"><span>Active customers</span><strong class="tnum" id="actn">0</strong></div></div>
+        <div class="answers" id="answers"></div>
+        <p class="why" id="awhy"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="g4" role="tabpanel">
+    <div class="ghead"><div><h3>Should the AI agent ask first?</h3><p>An agent that asks before every click gets nothing done. One that never asks might email the wrong file to a client. Decide for each step.</p></div><span class="src">From my post "An AI agent asked May I? 61,435 times"</span></div>
+    <div class="box sh-violet sorter" data-deck="agent"></div>
+  </div>
+
+  <div class="panel" id="g5" role="tabpanel">
+    <div class="ghead"><div><h3>Power BI or Tableau?</h3><p>I've built dashboards in both. Read each situation and pick the tool that fits better, or "Both" if either does the job.</p></div><span class="src">From my BI work at Philips and on Forage</span></div>
+    <div class="box sh-teal sorter" data-deck="bi"></div>
+  </div>
+
+  <div class="panel" id="g6" role="tabpanel">
+    <div class="ghead"><div><h3>Predict, create or act?</h3><p>Traditional AI predicts, generative AI creates, and agentic AI acts. Sort each example.</p></div><span class="src">From my post "Traditional vs Generative vs Agentic AI"</span></div>
+    <div class="box sh-sun sorter" data-deck="ai"></div>
   </div>
 </div></section>
 
 <section class="block" id="skills"><div class="wrap">
   <div class="sec-head"><span class="tag c-violet">Skills</span><h2>My toolkit, colour-coded.</h2></div>
   <div class="skills">
-    <div class="skill c-violet"><h3>Analysis &amp; SQL</h3><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>SQL</li><li>MySQL</li><li>Statistics</li><li>EDA</li><li>Data cleaning</li></ul></div>
+    <div class="skill c-violet"><h3>Analysis &amp; SQL</h3><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>SQL</li><li>MySQL</li><li>Statistics</li><li>EDA</li><li>Data cleaning</li><li>Google Sheets</li><li>Colab notebooks</li><li>Error analysis</li><li>Precision &amp; recall</li></ul></div>
     <div class="skill c-teal"><h3>Dashboards</h3><ul><li>Power BI</li><li>Tableau</li><li>Qlik Sense</li><li>Excel</li><li>Matplotlib</li></ul></div>
-    <div class="skill c-pink"><h3>Machine learning</h3><ul><li>Predictive modelling</li><li>Deep learning</li><li>TensorFlow</li><li>Keras</li><li>NLP</li><li>scikit-learn</li></ul></div>
+    <div class="skill c-pink"><h3>Machine learning &amp; AI</h3><ul><li>Predictive modelling</li><li>Regression</li><li>Hypothesis testing</li><li>LLM evaluation</li><li>Prompt engineering</li><li>XGBoost</li><li>Deep learning</li><li>TensorFlow</li><li>Keras</li><li>NLP</li><li>scikit-learn</li></ul></div>
     <div class="skill c-sun"><h3>Engineering &amp; writing</h3><ul><li>Power electronics</li><li>MATLAB</li><li>CST Studio</li><li>Microcontrollers</li><li>Data storytelling</li></ul></div>
   </div>
   <div class="certs">
+    <div class="cert c-violet"><i>G</i><div><b>Google Advanced Data Analytics</b><span>Google, Nov 2026</span></div></div>
+    <div class="cert c-violet"><i>G</i><div><b>Google Data Analytics</b><span>Google, Oct 2026</span></div></div>
+    <div class="cert c-sun"><i>🥇</i><div><b>Gold Badge, 80/80</b><span>Enterprise AI challenge, 2026</span></div></div>
     <div class="cert c-pink"><i>DS</i><div><b>Certified Data Scientist</b><span>Intellipaat, 2024</span></div></div>
     <div class="cert c-pink"><i>AI</i><div><b>Artificial Intelligence</b><span>Intellipaat, 2024</span></div></div>
     <div class="cert c-teal"><i>BI</i><div><b>Data visualisation with Power BI</b><span>Intellipaat, 2024</span></div></div>
@@ -387,10 +537,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="block" id="writing"><div class="wrap">
-  <div class="sec-head"><span class="tag c-sun">Writing</span><h2>I explain ML in plain words.</h2><p>These are my two most-liked LinkedIn posts.</p></div>
+  <div class="sec-head"><span class="tag c-sun">Writing</span><h2>I explain data and AI in plain words.</h2><p>I write short explainers on LinkedIn for 3,100+ followers. Several of the games above started as one of these posts.</p></div>
   <div class="posts">
-    <a class="post c-violet" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react tnum">♥ 395 reactions</span><h3>Learning rate, explained</h3><p>Why the step size decides whether gradient descent finds the minimum, crawls toward it or bounces right past it. The game above is based on it.</p></a>
-    <a class="post c-pink" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react tnum">♥ 103 reactions</span><h3>Detecting stress with neural networks</h3><p>A walkthrough of my PPG project, from classification and heart rate variability to cleaning the data and building the model in Keras.</p></a>
+    <a class="post c-violet" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react tnum">♥ 395 reactions</span><h3>Learning rate, explained</h3><p>Why the step size decides whether gradient descent finds the minimum, crawls toward it or bounces right past it.</p></a>
+    <a class="post c-pink" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react tnum">♥ 103 reactions</span><h3>Detecting stress with neural networks</h3><p>My PPG project, from heart rate variability to building the model in Keras.</p></a>
+    <a class="post c-teal" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react">🚨 Explain it like I'm 5</span><h3>False positive vs false negative</h3><p>A smoke alarm that rings for burnt toast, and one that stays quiet in a fire. Ask "wrong in which way?"</p></a>
+    <a class="post c-violet" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react">🧮 SQL</span><h3>Same question, two answers</h3><p>Why "active customers" gives different numbers, and how one SQL view fixes it for people and AI tools.</p></a>
+    <a class="post c-pink" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react">🤖 Agentic AI</span><h3>An AI agent asked "May I?" 61,435 times</h3><p>Good agents don't ask more often. They ask at the right moment.</p></a>
+    <a class="post c-teal" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react">📊 BI</span><h3>The BI dashboard isn't dying. The pull model is.</h3><p>How agents change who starts the insight loop, from "analyst queries" to "agent detects".</p></a>
   </div>
 </div></section>
 
@@ -409,7 +563,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Simran Maurya</span><span>Made with Python-sized curiosity and hosted on GitHub Pages</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Simran</span><span>Made with Python-sized curiosity and hosted on GitHub Pages</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -417,7 +571,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 const CONFIG = {
   email: "simranmaurya97@gmail.com",
   linkedin: "https://www.linkedin.com/in/simran-271848184/",
-  github: "",   // e.g. "https://github.com/your-username" (leave empty to hide)
+  github: "https://github.com/simran0109",
   resume: ""    // e.g. "resume.pdf" uploaded next to this file (leave empty to hide)
 };
 /* ================================== */
@@ -459,24 +613,27 @@ let saved=null; try{ saved=localStorage.getItem("theme"); }catch{}
 themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
 
 /* marquee */
-const hl = [["Data analyst at Google","violet"],["GATE qualified","sun"],["M.Tech, MIT Manipal","sun"],["Ex-Philips","teal"],["Power BI · Tableau · Qlik","teal"],["Neural networks in Keras","pink"],["3,100+ LinkedIn followers","violet"],["PG in Data Science & AI","pink"]];
+const hl = [["Data Analytics Apprentice at Google","violet"],["61K-query election safety sweep","violet"],["Google Advanced Data Analytics certified","violet"],["GATE qualified","sun"],["M.Tech, MIT Manipal","sun"],["Ex-Philips","teal"],["Power BI · Tableau · Qlik","teal"],["Neural networks in Keras","pink"],["3,100+ LinkedIn followers","violet"],["PG in Data Science & AI","pink"]];
 const one = hl.map(([t,c])=>`<span class="c-${c}">${t}</span>`).join("");
 $("#track").innerHTML = one + one;
 
 /* ===== SQL terminal ===== */
-const career = [["Data analyst","Google","2026 – now"],["Data scientist intern","Intellipaat","2023 – 24"],["Product engineer","Philips","2022 – 23"],["Data analyst intern","Philips","2021 – 22"]];
+const career = [["Data Analytics Apprentice","Google","2026 – now"],["Data scientist intern","Intellipaat","2023 – 24"],["Product engineer","Philips","2022 – 23"],["Data analyst intern","Philips","2021 – 22"]];
 const facts = [
   "Went from designing power converters to designing dashboards.",
   "My post explaining learning rate got 395 reactions.",
   "Built a voice-controlled home automation system with an Arduino in 2018.",
   "Cleared GATE, India's national exam for engineering graduates.",
   "Holds two postgraduate qualifications: an M.Tech and a PG in data science.",
-  "Has used three BI tools in real work: Power BI, Tableau and Qlik Sense."
+  "Has used three BI tools in real work: Power BI, Tableau and Qlik Sense.",
+  "Scaled 1,848 seed queries into 61,472 test queries for an election safety sweep.",
+  "Earned a Gold Badge (80/80) in an enterprise AI simulation, in 228 seconds."
 ];
 const QUERIES = [
-  {sql:"SELECT * FROM about_me;", run:()=>tbl(["field","value"],[["name","Simran Maurya"],["role","Data analyst @ Google"],["city","Bengaluru"],["superpower","Turning data into stories"]])},
+  {sql:"SELECT * FROM about_me;", run:()=>tbl(["field","value"],[["name","Simran"],["role","Data Analytics Apprentice @ Google"],["city","Bengaluru"],["superpower","Turning data into stories"]])},
   {sql:"SELECT role, company FROM career;", run:()=>tbl(["role","company","years"],career)},
   {sql:"SELECT * FROM skills;", run:()=>tbl(["colour","tools"],[["violet","Python, SQL, Pandas, stats"],["teal","Power BI, Tableau, Qlik"],["pink","ML, deep learning, Keras"],["yellow","Power electronics, MATLAB"]])},
+  {sql:"SELECT * FROM google_work;", run:()=>tbl(["project","scale"],[["Election safety sweep","61,472 queries"],["Classifier error analysis","1,350 queries, 9 areas"],["Multimodal evaluation","1,500+ image + text pairs"],["Preventive removals supported","1,792"]])},
   {sql:"SELECT fun_fact FROM me ORDER BY RANDOM() LIMIT 1;", run:()=>tbl(["fun_fact"],[[facts[Math.floor(Math.random()*facts.length)]]])},
   {sql:"SELECT * FROM inbox WHERE sender = 'you';", run:()=>`<div class="meta">0 rows returned.</div><div>Let's change that: <a href="mailto:${CONFIG.email}" style="color:var(--sun)">${CONFIG.email}</a></div>`},
 ];
@@ -485,8 +642,8 @@ const norm = s => s.toLowerCase().replace(/;|\s+/g," ").trim();
 function runQ(sql){
   const n = norm(sql); let res;
   const hit = QUERIES.find(q => norm(q.sql) === n)
-    || (n.includes("fun") && QUERIES[3]) || (n.includes("skill") && QUERIES[2]) || (n.includes("career")||n.includes("experience")||n.includes("job")) && QUERIES[1]
-    || (n.includes("about")||n.includes("simran")) && QUERIES[0] || (n.includes("inbox")||n.includes("hire")||n.includes("contact")) && QUERIES[4];
+    || (n.includes("fun") && QUERIES[4]) || (n.includes("skill") && QUERIES[2]) || (n.includes("career")||n.includes("experience")||n.includes("job")) && QUERIES[1]
+    || (n.includes("google")||n.includes("work")) && QUERIES[3] || (n.includes("about")||n.includes("simran")) && QUERIES[0] || (n.includes("inbox")||n.includes("hire")||n.includes("contact")) && QUERIES[5];
   if (n.startsWith("drop") || n.startsWith("delete")) res = `<div class="err">Nice try 😄 This database is read-only.</div>`;
   else res = hit ? hit.run() : `<div class="err">Table not found. Try one of the queries above, or ask about skills, career or fun facts.</div>`;
   $("#out").innerHTML = `<div class="q">sql&gt; ${sql.replace(/</g,"&lt;")}</div>` + res;
@@ -521,20 +678,28 @@ const items = [
   {row:1,a:2021.6,b:2022.6,c:"teal",cat:"Dashboards",short:"Intern",label:"Data analyst intern",org:"Philips, Pune",when:"Aug 2021 – Aug 2022",pts:["Built dashboards in Microsoft Power BI","Turned data into reports and presentations","Where I found out I wanted to work in data"]},
   {row:1,a:2022.6,b:2023.4,c:"sun",cat:"Engineering",short:"Philips",label:"Product engineer",org:"Philips, Pune",when:"Aug 2022 – May 2023",pts:["Full-time product engineer in the electrical team","Ran electromagnetic simulations in CST Microwave Studio","Presented results to the team"]},
   {row:1,a:2023.45,b:2024.5,c:"pink",cat:"Machine learning",short:"Intellipaat",label:"Data scientist intern",org:"Intellipaat, remote",when:"Jun 2023 – Jun 2024",pts:["Built predictive models and visualisations in Python","Applied machine learning and statistics across 20+ tools and techniques","Started writing ML explainers on LinkedIn"]},
-  {row:1,a:2026.17,b:2026.97,c:"violet",cat:"Analysis",short:"Google",label:"Data analyst",org:"Google, Bengaluru",when:"Mar 2026 – present",pts:["Data analyst apprentice, on site in Bengaluru"]},
+  {row:1,a:2026.24,b:2026.97,c:"violet",cat:"Analysis",short:"Google",label:"Data Analytics Apprentice",org:"Google, Bengaluru · Multimodal Trust & Safety (Search & AI)",when:"Mar 2026 – present",pts:["Designed and scaled an election-safety query sweep to 61,400+ queries, which helped drive 1,792 preventive removals","Audited 1,350 queries across 9 safety policy areas and wrote an error analysis report on false positives, false negatives and routing gaps","Evaluated 1,500+ image + text pairs and side-by-side experiments for safety classifiers","Benchmarked LLM autoraters against human expert decisions","Earned the Google Data Analytics and Advanced Data Analytics certificates"]},
+  {row:0,a:2019.4,b:2020.0,brk:true,c:"sun",cat:"Break",short:"GATE",label:"GATE prep",org:"Self-study",when:"2019 – 2020",pts:["Took time after my B.E. to prepare for the GATE exam","Qualified GATE and got into the M.Tech at Manipal Institute of Technology"]},
+  {row:1,a:2024.55,b:2026.2,brk:true,c:"violet",cat:"Break",short:"Growth & job hunt",label:"Personal growth & job search",org:"Learning, writing and interviewing",when:"Mid 2024 – Mar 2026",pts:["Took time for personal growth","Kept learning AI agents, GenAI and data, and wrote about them on LinkedIn","Completed the BCG and Deloitte job simulations in 2025","Interviewed, and landed the Google apprenticeship"]},
 ];
-let sel = 6;
+let sel = 6;  // index of the bar selected on load (Google)
 function drawTL(){
   const W=1100,H=196,L=110,R=20, sx=y=>L+(y-T0)/(T1-T0)*(W-L-R), rows=[{y:36,n:"Study"},{y:112,n:"Work"}], F='font-family="Figtree, sans-serif"';
-  let s = `<svg id="timeline" viewBox="0 0 ${W} ${H}" role="group" aria-label="Timeline of study and work">`;
+  let s = `<svg id="timeline" viewBox="0 0 ${W} ${H}" role="group" aria-label="Timeline of study and work"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${COL("panel")}"/><line x1="0" y1="0" x2="0" y2="8" stroke="${COL("line")}" stroke-width="4"/></pattern></defs>`;
   for (let y=T0;y<=T1;y++){ s+=`<line x1="${sx(y)}" x2="${sx(y)}" y1="14" y2="${H-28}" stroke="${COL("line")}" stroke-width="1.5" stroke-dasharray="3 5"/><text x="${sx(y)}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="600" fill="${COL("muted")}" ${F}>${y}</text>`; }
   rows.forEach(r=> s+=`<text x="0" y="${r.y+27}" font-size="16" font-weight="700" fill="${COL("ink")}" ${F}>${r.n}</text>`);
   items.forEach((it,i)=>{
     const y=rows[it.row].y, x=sx(it.a), w=sx(it.b)-sx(it.a), on=i===sel, dark=(it.c==="teal"||it.c==="sun");
+    if (it.brk){
+      s+=`<g class="bar" tabindex="0" role="button" aria-pressed="${on}" aria-label="Break: ${it.label}, ${it.when}" data-i="${i}">
+      <rect x="${x+2}" y="${y+4}" width="${w-4}" height="34" rx="10" fill="url(#hatch)" stroke="${on?COL("ink"):COL("muted")}" stroke-width="${on?3:1.8}" stroke-dasharray="6 5"/>
+      <text x="${x+w/2}" y="${y+26}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${COL("ink")}" ${F}>${w>150?it.label:it.short}</text></g>`;
+      return;
+    }
     s+=`<g class="bar" tabindex="0" role="button" aria-pressed="${on}" aria-label="${it.label}, ${it.org}, ${it.when}" data-i="${i}">
       <rect x="${x+3}" y="${y+(on?6:4)}" width="${w}" height="42" rx="10" fill="${COL("ink")}"/>
       <rect x="${x}" y="${y}" width="${w}" height="42" rx="10" fill="${COL(it.c)}" stroke="${COL("ink")}" stroke-width="${on?3:2}" transform="translate(${on?-2:0},${on?-2:0})"/>
-      <text x="${x+12-(on?2:0)}" y="${y+27-(on?2:0)}" font-size="14" font-weight="700" fill="${dark?"#1F1147":"#fff"}" ${F}>${w>200?it.label:it.short}</text></g>`;
+      <text x="${x+12-(on?2:0)}" y="${y+27-(on?2:0)}" font-size="${w<100?12:14}" font-weight="700" fill="${dark?"#1F1147":"#fff"}" ${F}>${w>200?it.label:it.short}</text></g>`;
   });
   s+=`</svg>`;
   $("#timeline").outerHTML = s;
@@ -545,26 +710,38 @@ function drawTL(){
 }
 function showDetail(){
   const it=items[sel]; $("#detail").className="detail c-"+it.c;
-  $("#d-when").innerHTML=`<strong>${it.label}</strong>${it.org}<br><span class="tnum">${it.when}</span><br><span class="chip">${it.cat}</span>`;
+  $("#d-when").innerHTML=`<strong>${it.label}</strong>${it.org}<br><span class="tnum">${it.when}</span><br><span class="chip"${it.brk?' style="background:var(--line);color:var(--ink)"':""}>${it.cat}</span>`;
   $("#d-list").innerHTML=it.pts.map(p=>`<li>${p}</li>`).join("");
 }
 
 /* ===== project tiles + filter ===== */
+const GH = "https://github.com/simran0109/";
 const tiles = [
+  {c:"teal",yr:"2025",t:"AdventureWorks BI solution",d:"End-to-end Power BI build: data modelling, Power Query shaping, DirectQuery, row-level security and publishing to the Power BI Service.",b:"Power BI · DAX · SQL",u:GH+"simran0109-Adventure-Works-Sales-Analysis-Power-BI-Project"},
+  {c:"pink",yr:"2024",t:"Forecasting renewable energy",d:"Forecast wind turbine power output from time series data with gradient-boosted trees.",b:"Python · XGBoost",u:GH+"Forecasting-Renewable-energy-genration"},
+  {c:"violet",yr:"2024",t:"Zomato restaurant EDA",d:"Explored location, cuisine, price and reviews to find what makes a restaurant rate well.",b:"Python · Pandas · Seaborn",u:GH+"EDA-Zomato"},
+  {c:"pink",yr:"2024",t:"Image classification with a CNN",d:"Deep CNN that sorts 60,000 CIFAR-10 images into 10 classes, with early stopping.",b:"Keras · TensorFlow",u:GH+"Image-classification-using-CNN"},
+  {c:"violet",yr:"2024",t:"What makes a movie earn?",d:"I guessed the production company would matter most. The data said I was wrong: budget and votes correlate most with gross.",b:"Python · correlation",u:GH+"Movie_data_analysis_"},
+  {c:"teal",yr:"2024",t:"Data visualisation with Python",d:"10+ chart types, from heatmaps to interactive plots, built on a cleaned cars dataset.",b:"Matplotlib · Seaborn · Plotly",u:GH+"Datavisualization_Python"},
   {c:"pink",yr:"2025",t:"BCG data science job simulation",d:"Data science tasks on a simulated BCG client project.",b:"Python · Forage"},
   {c:"teal",yr:"2025",t:"Deloitte data analytics job simulation",d:"Data analysis and a Tableau dashboard for a simulated client.",b:"Tableau · Excel"},
+  {c:"violet",yr:"2024",t:"Air passenger time series",d:"Uncovered trend and seasonality in historical air travel and projected future demand.",b:"Python · statsmodels",u:GH+"Timeseriesanalysis"},
+  {c:"pink",yr:"2024",t:"Loan approval prediction",d:"Classification model that predicts whether a loan application will be approved.",b:"Python · scikit-learn",u:GH+"Loan-Prediction"},
+  {c:"pink",yr:"2024",t:"Heart disease early detection",d:"Decision tree that flags heart disease risk from health parameters and test results.",b:"scikit-learn",u:GH+"Decisiontree-"},
+  {c:"pink",yr:"2024",t:"Titanic survival (Kaggle)",d:"Predicted who survived the Titanic from passenger data.",b:"Python · scikit-learn",u:GH+"Titanic_dataset_kaggle"},
+  {c:"violet",yr:"2024",t:"PCA, K-means and preprocessing",d:"Notebooks on dimensionality reduction, clustering and getting raw data model-ready.",b:"scikit-learn",u:GH+"PCA"},
   {c:"teal",yr:"2021–22",t:"Dashboards at Philips",d:"Dashboards and reports built during my internship.",b:"Power BI"},
   {c:"sun",yr:"2021",t:"Power factor correction",d:"Corrected power factor automatically with a PIC microcontroller.",b:"PIC · embedded C"},
   {c:"sun",yr:"2019",t:"IoT smart home security",d:"Controlled home appliances remotely over Wi-Fi.",b:"NodeMCU · Wi-Fi"},
   {c:"sun",yr:"2018",t:"Voice-controlled home automation",d:"Switched appliances with voice commands sent to an Arduino.",b:"Arduino · Blynk · IFTTT"},
 ];
 const catName = {pink:"Machine learning",teal:"Dashboards",sun:"Engineering",violet:"Analysis"};
-$("#tiles").innerHTML = tiles.map(t=>`<article class="tile c-${t.c}" data-cat="${t.c}"><span class="ttag">${catName[t.c]}</span><div class="yr tnum">${t.yr}</div><h4>${t.t}</h4><p>${t.d}</p><div class="built">${t.b}</div></article>`).join("");
+$("#tiles").innerHTML = tiles.map((t,i)=>`<article class="tile c-${t.c}${i>=9?" extra":""}" data-cat="${t.c}"><span class="ttag">${catName[t.c]}</span><div class="yr tnum">${t.yr}</div><h4>${t.t}</h4><p>${t.d}</p><div class="built">${t.b}</div>${t.u?`<a class="gh" href="${t.u}" target="_blank" rel="noopener">View on GitHub</a>`:""}</article>`).join("");
+$("#moreTiles").onclick = e => { const open = document.body.classList.toggle("all-tiles"); e.target.textContent = open ? "Show fewer projects" : "Show all projects"; };
 document.querySelectorAll(".filters button").forEach(b=> b.onclick = () => {
   document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed", x===b));
-  const f = b.dataset.f; let shown = 0;
+  const f = b.dataset.f; let shown = 0; if (f!=="all"){ document.body.classList.add("all-tiles"); $("#moreTiles").textContent="Show fewer projects"; }
   document.querySelectorAll("[data-cat]").forEach(el=>{ const on = f==="all" || el.dataset.cat===f; el.classList.toggle("dim", !on); if(on) shown++; });
-  if (!shown) toast("More analysis projects coming soon");
 });
 
 /* ===== learning-rate game ===== */
@@ -643,11 +820,159 @@ function tick(ts){
 function jumpAhead(){ const last=beats.filter(x=>x<=tNow).pop()||0; beats=[last]; let t=last; tNow+=3; while(t<tNow+2){ t+=nextRR(); beats.push(t); } drawPPG(); stats(); }
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ state=b.dataset.state; document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); if(reduce) jumpAhead(); });
 
+
+/* ===== Google case studies ===== */
+const CASES = [
+  {h:"Proactive election-safety sweep",
+   p:"Before big elections, unusual search queries can slip past safety classifiers because they look nothing like the training data. I built a structured query set to test where coverage was missing.",
+   li:["Expanded 1,848 seed combinations into 61,472 test queries across regions, election types and time words","Scored them in batches with Python notebooks to separate queries the model had seen from ones it hadn't","Audited 296 live escalations across generative AI Search features, including non-English queries","The work fed a 222,071-query sweep that drove 1,792 preventive removals"],
+   sk:"Python (Colab), combinatorial data generation, model debugging, cross-lingual analysis",
+   viz:()=>`<h5>How the query set grew</h5>${hb("Seed set",1848,222071,"violet","1,848")}${hb("My test set",61472,222071,"pink","61,472")}${hb("Full sweep",222071,222071,"teal","222,071")}
+     <div class="kpis"><div class="kpi"><strong>4,894</strong><span>queries flagged as risky</span></div><div class="kpi"><strong>1,792</strong><span>preventive removals</span></div><div class="kpi"><strong>296</strong><span>escalations audited</span></div><div class="kpi"><strong>100%</strong><span>of violating escalations caught</span></div></div><p class="vnote">Bar lengths use a log scale so the small seed set stays visible.</p>`},
+  {h:"Classifier error analysis across 9 policy areas",
+   p:"A new safety model agreed with human analysts more in some harm areas than others. My job was to find out why: unclear policy, keywords over-triggering, or severity set wrong.",
+   li:["Checked 1,350 queries (150 in each of 9 areas) against senior analyst ground truth","Split the errors into false positives, false negatives, severity mismatches and routing mismatches","Found patterns like gun-shop price searches marked as violations and history lookups flagged for violent words","Wrote a report with query-level examples to guide model tuning and analyst calibration"],
+   sk:"Error analysis, confusion matrices, precision and recall, policy calibration, data storytelling",
+   viz:()=>`<h5>Biggest problems by policy area</h5>${hb("Firearms",24.7,30,"pink","24.7%")}${hb("Harassment",18.0,30,"sun","18.0%")}${hb("Gore",16.0,30,"teal","16.0%")}
+     <div class="kpis"><div class="kpi"><strong>1,350</strong><span>queries reviewed</span></div><div class="kpi"><strong>9</strong><span>policy areas</span></div></div><p class="vnote">Firearms: cases rated too severe. Harassment: cases sent to the wrong policy area. Gore: false positives.</p>`},
+  {h:"Multimodal safety and AI autorater benchmarking",
+   p:"Search now takes images as well as text, and AI is helping to moderate content. Both need careful human checks before launch.",
+   li:["Audited 1,500+ image + text pairs across several classifier versions","Evaluated 200 side-by-side experiment pairs for visual search","Compared vendor, expert and AI-autorater decisions on golden datasets, including non-English checks","Found edge cases like multilingual slang and implicit associations where the AI rater and human experts disagreed"],
+   sk:"Multimodal evaluation, human-in-the-loop AI benchmarking, side-by-side experiments",
+   viz:()=>`<h5>Evaluation work in numbers</h5>${hb("Image + text",1500,1500,"violet","1,500+")}${hb("Policy consults",300,1500,"pink","300+")}${hb("SxS pairs",200,1500,"teal","200")}
+     <div class="kpis"><div class="kpi"><strong>5+</strong><span>search features covered</span></div><div class="kpi"><strong>500+</strong><span>monthly spot-check samples</span></div></div>`}
+];
+function hb(label,v,max,c,txt){ const w = max>10000 ? Math.log10(v)/Math.log10(max)*100 : v/max*100; return `<div class="hbar"><span>${label}</span><div class="track2"><div class="fill" data-w="${w}" style="background:var(--${c})"></div></div><b>${txt}</b></div>`; }
+function showCase(i){
+  const c = CASES[i];
+  document.querySelectorAll(".ctabs button").forEach(b=>b.setAttribute("aria-selected", +b.dataset.case===i));
+  $("#case-text").innerHTML = `<h4>${c.h}</h4><p>${c.p}</p><ul>${c.li.map(x=>`<li>${x}</li>`).join("")}</ul><p class="sk"><b>Skills:</b> ${c.sk}</p>`;
+  $("#case-viz").innerHTML = c.viz();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#case-viz .fill").forEach(f=>f.style.width=f.dataset.w+"%")));
+}
+document.querySelectorAll(".ctabs button").forEach(b=>b.onclick=()=>showCase(+b.dataset.case));
+showCase(0);
+
+/* ===== arcade tabs ===== */
+document.querySelectorAll(".atabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".atabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.g));
+  if (b.dataset.g==="g1") drawGD(); if (b.dataset.g==="g2") drawAlarm();
+});
+
+/* ===== smoke alarm (FP / FN) ===== */
+let seedN = 7; const rnd = () => (seedN = (seedN*16807) % 2147483647) / 2147483647;
+const gauss = (m,sd) => { const u=rnd()||.001, v=rnd(); return m + sd*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+const events = [];
+for (let i=0;i<30;i++) events.push({fire:false, s:Math.max(3,Math.min(97,gauss(36,15)))});
+for (let i=0;i<12;i++) events.push({fire:true, s:Math.max(3,Math.min(97,gauss(67,13)))});
+events.forEach((e,i)=> e.y = 30 + ((i*37)%9)*16 + (e.fire?0:8));
+let bestCost = Infinity;
+for (let t=5;t<=95;t++){ let c=0; events.forEach(e=>{ if(e.fire&&e.s<t) c+=5; if(!e.fire&&e.s>=t) c+=1; }); bestCost=Math.min(bestCost,c); }
+function drawAlarm(){
+  const t = +$("#thr").value, X = v => 20 + v/100*600; let tp=0,fn=0,fp=0;
+  let g = `<rect x="${X(t)}" y="10" width="${620-X(t)}" height="180" fill="${COL("pink")}" opacity=".08"/>`;
+  for (let v=0; v<=100; v+=20) g += `<text x="${X(v)}" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="${COL("muted")}" font-family="Figtree, sans-serif">${v}</text>`;
+  g += `<text x="20" y="206" font-size="12" font-weight="700" fill="${COL("muted")}" font-family="Figtree, sans-serif">low smoke score</text><text x="620" y="206" text-anchor="end" font-size="12" font-weight="700" fill="${COL("muted")}" font-family="Figtree, sans-serif">high smoke score</text>`;
+  events.forEach(e=>{
+    const ring = e.s>=t; if (e.fire&&ring) tp++; if (e.fire&&!ring) fn++; if(!e.fire&&ring) fp++;
+    g += `<circle cx="${X(e.s)}" cy="${e.y}" r="9" fill="${e.fire?COL("pink"):COL("teal")}" stroke="${COL("ink")}" stroke-width="${ring?2.5:1}" opacity="${ring?1:.55}"/>`;
+    if (e.fire && !ring) g += `<text x="${X(e.s)}" y="${e.y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Figtree, sans-serif">!</text>`;
+  });
+  g += `<line x1="${X(t)}" x2="${X(t)}" y1="6" y2="192" stroke="${COL("ink")}" stroke-width="3"/><text x="${X(t)+6}" y="20" font-size="13" font-weight="700" fill="${COL("ink")}" font-family="Figtree, sans-serif">🔔 alarm rings →</text>`;
+  $("#alarmSvg").innerHTML = g;
+  const cost = fn*5 + fp; $("#tp").textContent=tp; $("#fn").textContent=fn; $("#fp").textContent=fp; $("#cost").textContent=cost; $("#thrv").textContent=t;
+  let m;
+  if (cost===bestCost){ m="🏆 Lowest possible cost! Missing a fire hurts more, so the best line sits a little to the left."; if(!drawAlarm.won){ drawAlarm.won=true; const r=$("#alarmSvg").getBoundingClientRect(); confetti(r.left+r.width/2,r.top+40);} }
+  else if (fn>2) m=`😴 ${fn} fires missed. The alarm is too calm. Move the line left.`;
+  else if (fp>8) m=`🍞 ${fp} toast alarms. The alarm is too jumpy. Move the line right.`;
+  else m=`Getting close. The best possible cost is ${bestCost}.`;
+  $("#amsg").textContent = m;
+}
+$("#thr").addEventListener("input", drawAlarm);
+
+/* ===== define "active" ===== */
+const custs = [["Asha",3,40,40],["Ben",12,120,95],["Chen",50,10,10],["Divya",8,200,200],["Eli",75,70,70],["Farah",100,25,110],["Gopal",20,85,85],["Hana",5,5,35]];
+let defn = "last_login";
+const lab = {last_login:"logged in", last_order:"bought something", last_payment:"paid"};
+function drawActive(){
+  const w = +$("#win").value, col = {last_login:1,last_order:2,last_payment:3}[defn];
+  $("#winv").textContent = w + " days";
+  $("#ctab").innerHTML = `<thead><tr><th>customer</th><th>last login</th><th>last order</th><th>last payment</th></tr></thead><tbody>${custs.map(r=>`<tr class="${r[col]<=w?"hit":""}"><td>${r[0]}</td>${[1,2,3].map(k=>`<td class="${k===col?"hl":""}">${r[k]} days ago</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const n = custs.filter(r=>r[col]<=w).length; $("#actn").textContent = n;
+  $("#sqlv").innerHTML = `<span class="k">CREATE VIEW</span> active_customers <span class="k">AS</span>\n<span class="k">SELECT DISTINCT</span> customer_id\n<span class="k">FROM</span> customers\n<span class="k">WHERE</span> ${defn} >= CURDATE() - <span class="k">INTERVAL</span> <span class="n">${w}</span> <span class="k">DAY</span>;`;
+  const all = ["last_login","last_order","last_payment"].map(d=>[d, custs.filter(r=>r[{last_login:1,last_order:2,last_payment:3}[d]]<=w).length]);
+  $("#answers").innerHTML = all.map(([d,c],i)=>`<span class="${["c-violet","c-pink","c-sun"][i]}">${lab[d]}: ${c}</span>`).join("");
+  const uniq = new Set(all.map(a=>a[1])).size;
+  $("#awhy").innerHTML = uniq>1 ? `One question, <b>${uniq} different answers</b> from the same table. Write the rule down once, in SQL, so every dashboard and AI tool uses it.` : `In this window all three definitions agree, but change the window and they drift apart.`;
+}
+document.querySelectorAll(".defs button").forEach(b=>b.onclick=()=>{ defn=b.dataset.d; document.querySelectorAll(".defs button").forEach(x=>x.setAttribute("aria-pressed",x===b)); drawActive(); });
+$("#win").addEventListener("input", drawActive);
+
+/* ===== card sorter games ===== */
+const DECKS = {
+  agent:{opts:[["▶️ Let it run","run","primary"],["✋ Ask a human","ask","sun"]], cards:[
+    ["Read a sales table","run","Reading changes nothing, so let it run."],
+    ["Make a chart from the table","run","A chart is easy to check and redo. Let it run."],
+    ["Delete duplicate rows in the main table","ask","Deleting data is hard to undo. Ask first."],
+    ["Email the weekly report to a client","ask","Once an email is sent you can't take it back, and it goes outside the team. Ask first."],
+    ["Summarise last month's numbers","run","A summary is a draft that someone reads before it's used."],
+    ["Change a metric's definition in the shared dashboard","ask","Everyone relies on that definition. A human should sign off."],
+    ["Draft (but not send) a reply to a stakeholder","run","A draft stays private until a person sends it."],
+    ["Drop an old table to save space","ask","Dropping a table can break other reports and is hard to undo."]]},
+  bi:{opts:[["Power BI","pbi","primary"],["Tableau","tab","sun"],["Both","both","plain"]], cards:[
+    ["Your company runs on Microsoft 365, Excel and Teams","pbi","Power BI fits neatly into the Microsoft stack, so sharing in Teams and linking to Excel is easy."],
+    ["You want to write your measures in DAX","pbi","DAX is Power BI's formula language. Tableau uses calculated fields instead."],
+    ["Your sales team lives in Salesforce","tab","Salesforce owns Tableau, so the two work well together."],
+    ["You want a free public gallery of your vizzes for your portfolio","tab","Tableau Public lets anyone publish dashboards to a free public profile."],
+    ["You need to clean and shape data with Power Query first","pbi","Power Query is built into Power BI Desktop."],
+    ["Analysts want to explore freely by dragging fields into unusual charts","tab","Tableau is known for flexible, visual drag-and-drop exploration."],
+    ["You need row-level security so each region sees only its own data","both","Both tools support row-level security. I set it up in my AdventureWorks project."],
+    ["Managers want to check dashboards on their phones","both","Both have mobile apps and layouts for phones."]]},
+  ai:{opts:[["Predict","pred","primary"],["Create","gen","sun"],["Act","act","plain"]], cards:[
+    ["Flagging a card payment as possible fraud","pred","That's classic traditional ML: it predicts a label from past data."],
+    ["Writing a first draft of an email from a prompt","gen","Generative AI creates new text."],
+    ["Forecasting next month's demand","pred","Time series forecasting is traditional, predictive AI."],
+    ["An assistant that researches a topic, writes a report and files it, all on its own","act","It plans and takes several steps toward a goal. That's agentic."],
+    ["Making an image from a text description","gen","Image generation is generative AI."],
+    ["Approving or rejecting a loan application","pred","A classifier predicts approve or reject, like my loan prediction project."],
+    ["A support agent that looks up an order and issues the refund","act","It uses tools and takes action, so it's agentic AI."],
+    ["Suggesting the next lines of code as you type","gen","Code completion generates new content."]]}
+};
+document.querySelectorAll(".sorter").forEach(box=>{
+  const D = DECKS[box.dataset.deck]; let i=0, score=0, answered=false;
+  box.innerHTML = `<div class="prog tnum"></div><div class="scard"></div><div class="sbtns">${D.opts.map(([t,k,c])=>`<button class="btn ${c}" data-k="${k}">${t}</button>`).join("")}</div><p class="why" aria-live="polite"></p><button class="btn plain nextb" style="margin-top:12px">Next card</button>`;
+  const prog=box.querySelector(".prog"), card=box.querySelector(".scard"), why=box.querySelector(".why"), next=box.querySelector(".nextb"), btns=[...box.querySelectorAll(".sbtns .btn")];
+  function show(){
+    answered=false; next.style.visibility="hidden"; btns.forEach(b=>b.disabled=false);
+    if (i>=D.cards.length){
+      const pct = score/D.cards.length;
+      prog.textContent=`Done! ${score} of ${D.cards.length}`;
+      card.textContent = pct===1 ? "🏆 Perfect score!" : pct>=.75 ? "🎉 Great job!" : "Nice try. Want another go?";
+      card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+      why.textContent=""; btns.forEach(b=>b.disabled=true); next.textContent="Play again"; next.style.visibility="visible";
+      if (pct>=.75){ const r=card.getBoundingClientRect(); confetti(r.left+r.width/2,r.top); }
+      return;
+    }
+    prog.textContent=`Card ${i+1} of ${D.cards.length} · score ${score}`; card.textContent=D.cards[i][0];
+    card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); why.textContent="";
+  }
+  btns.forEach(b=>b.onclick=()=>{
+    if (answered) return; answered=true; const [,ans,exp]=D.cards[i], ok=b.dataset.k===ans; if(ok) score++;
+    const right = D.opts.find(o=>o[1]===ans)[0];
+    why.innerHTML = ok ? `<b class="ok">Correct!</b> ${exp}` : `<b class="no">Not quite. It's ${right}.</b> ${exp}`;
+    btns.forEach(x=>x.disabled=true); next.textContent = i===D.cards.length-1 ? "See my score" : "Next card"; next.style.visibility="visible"; next.focus();
+  });
+  next.onclick=()=>{ if (i>=D.cards.length){ i=0; score=0; } else i++; show(); };
+  show();
+});
+
 /* init */
-function redrawAll(){ drawGD(); drawTL(); if(reduce) drawPPG(); }
+function redrawAll(){ drawGD(); drawTL(); if(reduce) drawPPG(); if (typeof drawAlarm==="function" && $("#alarmSvg")) { drawAlarm(); drawActive(); } }
 seed();
 setTheme(saved || "light");
 showDetail(); compute(); path=[X0]; drawGD();
+drawAlarm(); drawActive();
 if(reduce){ jumpAhead(); } else requestAnimationFrame(tick);
 addEventListener("resize",()=>{ drawGD(); if(reduce) drawPPG(); });
 </script>
