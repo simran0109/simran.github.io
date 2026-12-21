@@ -215,6 +215,10 @@ input[type=range]{width:100%;accent-color:var(--violet);height:30px}
 .kpi span{font-size:13px;opacity:.75}
 .vnote{font-size:12.5px;opacity:.65;margin-top:12px}
 .gh{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--violet)}
+.ghlive{font-size:15px!important;margin-top:12px;color:var(--muted)}
+.ghlive b{color:var(--ink)} .ghlive a{color:var(--violet);font-weight:700}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22C55E;margin-right:8px;box-shadow:0 0 0 3px rgba(34,197,94,.25);animation:blink 1.6s infinite}
+.newb{display:inline-block;margin-left:6px;font-weight:700;font-size:12px;padding:3px 9px;border-radius:20px;background:var(--sun);color:#2a1d00;transform:rotate(-3deg)}
 .tile.extra{display:none} body.all-tiles .tile.extra{display:block}
 
 /* arcade */
@@ -366,13 +370,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="block" id="journey"><div class="wrap">
-  <div class="sec-head"><span class="tag c-teal">Journey</span><h2>Eleven years, one timeline.</h2><p>Each bar is coloured by the kind of work. Watch it move from yellow (engineering) to teal, pink and violet (data). Striped bars are breaks, and they're part of the story too. Select any bar to read more.</p></div>
+  <div class="sec-head"><span class="tag c-teal">Journey</span><h2 id="tlTitle">Eleven years, one timeline.</h2><p>Each bar is coloured by the kind of work. Watch it move from yellow (engineering) to teal, pink and violet (data). Striped bars are breaks, and they're part of the story too. Select any bar to read more.</p></div>
   <div class="tl"><svg id="timeline"></svg></div>
   <div class="detail" aria-live="polite" id="detail"><div class="when" id="d-when"></div><ul id="d-list"></ul></div>
 </div></section>
 
 <section class="block" id="projects"><div class="wrap">
-  <div class="sec-head"><span class="tag c-pink">Projects</span><h2>Things I've built.</h2><p>From safety analytics at Google to Kaggle notebooks. Filter by colour to see one kind of work.</p></div>
+  <div class="sec-head"><span class="tag c-pink">Projects</span><h2>Things I've built.</h2><p>From safety analytics at Google to Kaggle notebooks. Filter by colour to see one kind of work.</p><p class="ghlive" id="ghlive"><span class="live"></span>Checking GitHub for new projects…</p></div>
   <div class="filters" role="group" aria-label="Filter projects">
     <button aria-pressed="true" data-f="all">All</button>
     <button class="c-violet" aria-pressed="false" data-f="violet">Analysis</button>
@@ -538,14 +542,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="block" id="writing"><div class="wrap">
   <div class="sec-head"><span class="tag c-sun">Writing</span><h2>I explain data and AI in plain words.</h2><p>I write short explainers on LinkedIn for 3,100+ followers. Several of the games above started as one of these posts.</p></div>
-  <div class="posts">
-    <a class="post c-violet" href="https://www.linkedin.com/feed/update/urn:li:activity:7159427931180560384/" target="_blank" rel="noopener"><span class="react tnum">♥ 395 reactions</span><h3>Learning rate, explained</h3><p>Why the step size decides whether gradient descent finds the minimum, crawls toward it or bounces right past it.</p></a>
-    <a class="post c-pink" href="https://www.linkedin.com/feed/update/urn:li:activity:7254808782029901824/" target="_blank" rel="noopener"><span class="react tnum">♥ 103 reactions</span><h3>Detecting stress with neural networks</h3><p>My PPG project, from heart rate variability to building the model in Keras.</p></a>
-    <a class="post c-teal" href="https://www.linkedin.com/feed/update/urn:li:activity:7539173794301767680/" target="_blank" rel="noopener"><span class="react">🚨 Explain it like I'm 5</span><h3>False positive vs false negative</h3><p>A smoke alarm that rings for burnt toast, and one that stays quiet in a fire. Ask "wrong in which way?"</p></a>
-    <a class="post c-violet" href="https://www.linkedin.com/feed/update/urn:li:activity:7538849685797584897/" target="_blank" rel="noopener"><span class="react">🧮 SQL</span><h3>Same question, two answers</h3><p>Why "active customers" gives different numbers, and how one SQL view fixes it for people and AI tools.</p></a>
-    <a class="post c-pink" href="https://www.linkedin.com/feed/update/urn:li:activity:7540649826179354625/" target="_blank" rel="noopener"><span class="react">🤖 Agentic AI</span><h3>An AI agent asked "May I?" 61,435 times</h3><p>Good agents don't ask more often. They ask at the right moment.</p></a>
-    <a class="post c-teal" href="https://www.linkedin.com/pulse/data-annotation-trends-2025-whats-next-ai-training-simran-maurya-ggbsc" target="_blank" rel="noopener"><span class="react">📰 Article</span><h3>Data annotation trends: what's next for AI training</h3><p>Why manual labelling no longer scales, and how AI-assisted, multimodal and GenAI annotation is taking over.</p></a>
-  </div>
+  <div class="posts" id="posts"></div>
 </div></section>
 
 <div class="wrap">
@@ -572,7 +569,23 @@ const CONFIG = {
   email: "simranmaurya97@gmail.com",
   linkedin: "https://www.linkedin.com/in/simran-271848184/",
   github: "https://github.com/simran0109",
-  resume: ""    // e.g. "resume.pdf" uploaded next to this file (leave empty to hide)
+  resume: "",   // e.g. "resume.pdf" uploaded next to this file (leave empty to hide)
+
+  // GitHub: new public repos appear in Projects automatically.
+  githubUser: "simran0109",
+  hideRepos: ["simran.github.io", "github.io", "simran0109.github.io"],
+
+  // Writing section: to add a post, copy one line, paste it at the top and edit it.
+  // colour: "violet" | "pink" | "teal" | "sun"
+  posts: [
+    { colour:"pink",   tag:"🤖 Agentic AI", title:'An AI agent asked "May I?" 61,435 times', text:"Good agents don't ask more often. They ask at the right moment.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7540649826179354625/" },
+    { colour:"teal",   tag:"🚨 Explain it like I'm 5", title:"False positive vs false negative", text:'A smoke alarm that rings for burnt toast, and one that stays quiet in a fire. Ask "wrong in which way?"', url:"https://www.linkedin.com/feed/update/urn:li:activity:7539173794301767680/" },
+    { colour:"violet", tag:"🧮 SQL", title:"Same question, two answers", text:'Why "active customers" gives different numbers, and how one SQL view fixes it for people and AI tools.', url:"https://www.linkedin.com/feed/update/urn:li:activity:7538849685797584897/" },
+    { colour:"violet", tag:"♥ 395 reactions", title:"Learning rate, explained", text:"Why the step size decides whether gradient descent finds the minimum, crawls toward it or bounces right past it.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7159427931180560384/" },
+    { colour:"pink",   tag:"♥ 103 reactions", title:"Detecting stress with neural networks", text:"My PPG project, from heart rate variability to building the model in Keras.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7254808782029901824/" },
+    { colour:"teal",   tag:"📰 Article", title:"Data annotation trends: what's next for AI training", text:"Why manual labelling no longer scales, and how AI-assisted, multimodal and GenAI annotation is taking over.", url:"https://www.linkedin.com/pulse/data-annotation-trends-2025-whats-next-ai-training-simran-maurya-ggbsc" },
+  ],
+  postsToShow: 6
 };
 /* ================================== */
 
@@ -598,6 +611,10 @@ function cfTick(){
   parts = parts.filter(p=>p.y < innerHeight+40 && p.life < 240);
   if (parts.length) requestAnimationFrame(cfTick); else { cfRun = false; c.clearRect(0,0,cf.width,cf.height); }
 }
+
+/* writing (from CONFIG.posts) */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#posts").innerHTML = CONFIG.posts.slice(0, CONFIG.postsToShow).map(p => `<a class="post c-${p.colour}" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="react">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></a>`).join("");
 
 /* contact */
 $("#mail").textContent = CONFIG.email; $("#mail").href = "mailto:" + CONFIG.email;
@@ -670,7 +687,12 @@ let dragZ = 5;
 function fit(c){ const r=c.getBoundingClientRect(), d=devicePixelRatio||1; c.width=r.width*d; c.height=r.height*d; const x=c.getContext("2d"); x.setTransform(d,0,0,d,0,0); return [x,r.width,r.height]; }
 
 /* ===== timeline ===== */
-const T0=2015, T1=2027;
+const NOW = new Date(), NOWY = NOW.getFullYear() + NOW.getMonth()/12 + NOW.getDate()/365;
+const T0=2015, T1=Math.max(2027, Math.ceil(NOWY+0.15));
+const GOOGLE_START = new Date(2026, 2, 30);
+const monthsSince = d => Math.max(1, (NOW.getFullYear()-d.getFullYear())*12 + NOW.getMonth()-d.getMonth());
+const numWords = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
+{ const n = NOW.getFullYear() - 2015; $("#tlTitle").textContent = `${numWords[n] ? numWords[n][0].toUpperCase()+numWords[n].slice(1) : n} years, one timeline.`; }
 const items = [
   {row:0,a:2015.5,b:2019.4,c:"sun",cat:"Engineering",short:"B.E.",label:"B.E. Electrical & Electronics",org:"Shri Shankaracharya Technical Campus, Bhilai",when:"2015 – 2019",pts:["Bachelor's in electrical and electronics engineering","Built voice-controlled and IoT home automation projects with Arduino and NodeMCU"]},
   {row:0,a:2020.0,b:2022.45,c:"sun",cat:"Engineering",short:"M.Tech",label:"M.Tech Power Electronics",org:"Manipal Institute of Technology",when:"Jan 2020 – Jun 2022 · CGPA 8.09",pts:["Master's in power electronics and drives","Used MATLAB for power electronics coursework and projects","Built a power factor correction system with a PIC microcontroller"]},
@@ -678,7 +700,7 @@ const items = [
   {row:1,a:2021.6,b:2022.6,c:"teal",cat:"Dashboards",short:"Intern",label:"Data analyst intern",org:"Philips, Pune",when:"Aug 2021 – Aug 2022",pts:["Built dashboards in Microsoft Power BI","Turned data into reports and presentations","Where I found out I wanted to work in data"]},
   {row:1,a:2022.6,b:2023.4,c:"sun",cat:"Engineering",short:"Philips",label:"Product engineer",org:"Philips, Pune",when:"Aug 2022 – May 2023",pts:["Full-time product engineer in the electrical team","Ran electromagnetic simulations in CST Microwave Studio","Presented results to the team"]},
   {row:1,a:2023.45,b:2024.5,c:"pink",cat:"Machine learning",short:"Intellipaat",label:"Data scientist intern",org:"Intellipaat, remote",when:"Jun 2023 – Jun 2024",pts:["Built predictive models and visualisations in Python","Applied machine learning and statistics across 20+ tools and techniques","Started writing ML explainers on LinkedIn"]},
-  {row:1,a:2026.24,b:2026.97,c:"violet",cat:"Analysis",short:"Google",label:"Data Analytics Apprentice",org:"Google, Bengaluru · Multimodal Trust & Safety (Search & AI)",when:"Mar 2026 – present",pts:["Designed and scaled an election-safety query sweep to 61,400+ queries, which helped drive 1,792 preventive removals","Audited 1,350 queries across 9 safety policy areas and wrote an error analysis report on false positives, false negatives and routing gaps","Evaluated 1,500+ image + text pairs and side-by-side experiments for safety classifiers","Benchmarked LLM autoraters against human expert decisions","Earned the Google Data Analytics and Advanced Data Analytics certificates"]},
+  {row:1,a:2026.24,b:Math.max(2026.5, NOWY),c:"violet",cat:"Analysis",short:"Google",label:"Data Analytics Apprentice",org:"Google, Bengaluru · Multimodal Trust & Safety (Search & AI)",when:`Mar 2026 – present · ${monthsSince(GOOGLE_START)} months`,pts:["Designed and scaled an election-safety query sweep to 61,400+ queries, which helped drive 1,792 preventive removals","Audited 1,350 queries across 9 safety policy areas and wrote an error analysis report on false positives, false negatives and routing gaps","Evaluated 1,500+ image + text pairs and side-by-side experiments for safety classifiers","Benchmarked LLM autoraters against human expert decisions","Earned the Google Data Analytics and Advanced Data Analytics certificates"]},
   {row:0,a:2019.4,b:2020.0,brk:true,c:"sun",cat:"Break",short:"GATE",label:"GATE prep",org:"Self-study",when:"2019 – 2020",pts:["Took time after my B.E. to prepare for the GATE exam","Qualified GATE and got into the M.Tech at Manipal Institute of Technology"]},
   {row:1,a:2024.55,b:2026.2,brk:true,c:"violet",cat:"Break",short:"Growth & job hunt",label:"Personal growth & job search",org:"Learning, writing and interviewing",when:"Mid 2024 – Mar 2026",pts:["Took time for personal growth","Kept learning AI agents, GenAI and data, and wrote about them on LinkedIn","Completed the BCG and Deloitte job simulations in 2025","Interviewed, and landed the Google apprenticeship"]},
 ];
@@ -729,14 +751,54 @@ const tiles = [
   {c:"pink",yr:"2024",t:"Loan approval prediction",d:"Classification model that predicts whether a loan application will be approved.",b:"Python · scikit-learn",u:GH+"Loan-Prediction"},
   {c:"pink",yr:"2024",t:"Heart disease early detection",d:"Decision tree that flags heart disease risk from health parameters and test results.",b:"scikit-learn",u:GH+"Decisiontree-"},
   {c:"pink",yr:"2024",t:"Titanic survival (Kaggle)",d:"Predicted who survived the Titanic from passenger data.",b:"Python · scikit-learn",u:GH+"Titanic_dataset_kaggle"},
-  {c:"violet",yr:"2024",t:"PCA, K-means and preprocessing",d:"Notebooks on dimensionality reduction, clustering and getting raw data model-ready.",b:"scikit-learn",u:GH+"PCA"},
+  {c:"violet",yr:"2024",t:"Dimensionality reduction with PCA",d:"Shrinking many features into a few components while keeping most of the signal.",b:"scikit-learn",u:GH+"PCA"},
   {c:"teal",yr:"2021–22",t:"Dashboards at Philips",d:"Dashboards and reports built during my internship.",b:"Power BI"},
   {c:"sun",yr:"2021",t:"Power factor correction",d:"Corrected power factor automatically with a PIC microcontroller.",b:"PIC · embedded C"},
   {c:"sun",yr:"2019",t:"IoT smart home security",d:"Controlled home appliances remotely over Wi-Fi.",b:"NodeMCU · Wi-Fi"},
   {c:"sun",yr:"2018",t:"Voice-controlled home automation",d:"Switched appliances with voice commands sent to an Arduino.",b:"Arduino · Blynk · IFTTT"},
 ];
 const catName = {pink:"Machine learning",teal:"Dashboards",sun:"Engineering",violet:"Analysis"};
-$("#tiles").innerHTML = tiles.map((t,i)=>`<article class="tile c-${t.c}${i>=9?" extra":""}" data-cat="${t.c}"><span class="ttag">${catName[t.c]}</span><div class="yr tnum">${t.yr}</div><h4>${t.t}</h4><p>${t.d}</p><div class="built">${t.b}</div>${t.u?`<a class="gh" href="${t.u}" target="_blank" rel="noopener">View on GitHub</a>`:""}</article>`).join("");
+function renderTiles(list){
+  const f = (document.querySelector('.filters button[aria-pressed="true"]')||{}).dataset?.f || "all";
+  $("#tiles").innerHTML = list.map((t,i)=>`<article class="tile c-${t.c}${i>=9?" extra":""}${f!=="all"&&t.c!==f?" dim":""}" data-cat="${t.c}"><span class="ttag">${catName[t.c]}</span>${t.isNew?'<span class="newb">New on GitHub</span>':""}<div class="yr tnum">${t.yr}${t.upd?` · updated ${t.upd}`:""}</div><h4>${esc(t.t)}</h4><p>${esc(t.d)}</p><div class="built">${esc(t.b)}</div>${t.u?`<a class="gh" href="${t.u}" target="_blank" rel="noopener">View on GitHub</a>`:""}</article>`).join("");
+}
+renderTiles(tiles);
+
+/* live GitHub: refresh years, add new repos, show stats */
+const ago = d => { const days = Math.floor((Date.now()-new Date(d))/864e5); if (days<1) return "today"; if (days<2) return "yesterday"; if (days<31) return days+" days ago"; const m = Math.floor(days/30.4); if (m<12) return m+(m>1?" months ago":" month ago"); const y = Math.floor(m/12); return y+(y>1?" years ago":" year ago"); };
+const pretty = n => n.replace(/^simran0109-/i,"").replace(/[-_]+/g," ").trim().replace(/\b\w/g, c=>c.toUpperCase());
+function guessCat(r){
+  const t = (r.name+" "+(r.description||"")+" "+(r.topics||[]).join(" ")).toLowerCase();
+  if (/power ?bi|tableau|dashboard|visuali[sz]|looker|qlik|excel/.test(t)) return "teal";
+  if (/predict|classif|cnn|neural|regress|forecast|\bml\b|machine|model|kmeans|cluster|pca|tree|forest|xgb|nlp|deep|llm|gpt|agent|rag/.test(t)) return "pink";
+  if (/arduino|iot|circuit|matlab|embedded|power electronics/.test(t)) return "sun";
+  return "violet";
+}
+async function loadGitHub(){
+  const KEY = "gh_cache_" + CONFIG.githubUser; let repos = null;
+  try { const c = JSON.parse(localStorage.getItem(KEY)||"null"); if (c && Date.now()-c.t < 36e5) repos = c.d; } catch {}
+  if (!repos){
+    const res = await fetch(`https://api.github.com/users/${CONFIG.githubUser}/repos?sort=pushed&per_page=100`);
+    if (!res.ok) throw new Error("GitHub " + res.status);
+    repos = (await res.json()).map(r=>({name:r.name,description:r.description,language:r.language,topics:r.topics,created_at:r.created_at,pushed_at:r.pushed_at,html_url:r.html_url,fork:r.fork,stars:r.stargazers_count}));
+    try { localStorage.setItem(KEY, JSON.stringify({t:Date.now(), d:repos})); } catch {}
+  }
+  repos = repos.filter(r => !r.fork && !CONFIG.hideRepos.map(x=>x.toLowerCase()).includes(r.name.toLowerCase()));
+  const byUrl = Object.fromEntries(repos.map(r=>[r.html_url.toLowerCase(), r]));
+  const known = new Set();
+  tiles.forEach(t => { if (!t.u) return; const r = byUrl[t.u.toLowerCase()]; if (r){ known.add(r.name); t.yr = new Date(r.created_at).getFullYear(); t.upd = ago(r.pushed_at); } });
+  const fresh = repos.filter(r => !known.has(r.name)).map(r => ({
+    c: guessCat(r), yr: new Date(r.created_at).getFullYear(), upd: ago(r.pushed_at), t: pretty(r.name),
+    d: r.description || `${r.language ? r.language + " project" : "Project"} on GitHub. Open it to see the code and notes.`,
+    b: [r.language, r.stars ? "★ " + r.stars : ""].filter(Boolean).join(" · ") || "GitHub", u: r.html_url,
+    isNew: Date.now() - new Date(r.created_at) < 90*864e5, pushed: r.pushed_at }));
+  const newest = fresh.filter(t=>t.isNew).sort((a,b)=>b.pushed.localeCompare(a.pushed));
+  const rest = fresh.filter(t=>!t.isNew);
+  renderTiles([...newest, ...tiles, ...rest]);
+  const last = repos.reduce((m,r)=> r.pushed_at > m ? r.pushed_at : m, "");
+  $("#ghlive").innerHTML = `<span class="live"></span>Live from GitHub: <b>${repos.length}</b> public projects · last update <b>${ago(last)}</b>`;
+}
+loadGitHub().catch(() => { $("#ghlive").innerHTML = `Live GitHub data couldn't load right now. <a href="https://github.com/${CONFIG.githubUser}" target="_blank" rel="noopener">See all repos on GitHub</a>`; });
 $("#moreTiles").onclick = e => { const open = document.body.classList.toggle("all-tiles"); e.target.textContent = open ? "Show fewer projects" : "Show all projects"; };
 document.querySelectorAll(".filters button").forEach(b=> b.onclick = () => {
   document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed", x===b));
