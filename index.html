@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simran Maurya, Data Analyst</title>
+<meta name="description" content="Simran Maurya is a data analyst at Google in Bengaluru. She turns raw data into dashboards, models and stories.">
+<meta property="og:title" content="Simran Maurya, Data Analyst">
+<meta property="og:description" content="Data analyst at Google. Python, SQL, machine learning, Power BI and Tableau. Engineer turned data storyteller.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3FF; --panel:#FFFFFF; --ink:#1F1147; --muted:#5E557A; --line:#E4DCF5;
+  --violet:#6B3BEA; --pink:#FF4D94; --teal:#00B8A3; --sun:#FFC12E;
+  --term:#1F1147; --term-ink:#EDE6FF;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+[data-theme="dark"]{
+  --bg:#150C30; --panel:#211549; --ink:#F4EFFF; --muted:#B7AED6; --line:#382B6B;
+  --violet:#9B7BFF; --pink:#FF6BA8; --teal:#2DD4BF; --sun:#FFCD4D; --term:#0D0722;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.tnum{font-variant-numeric:tabular-nums}
+.c-violet{--c:var(--violet);--on:#fff} .c-pink{--c:var(--pink);--on:#fff} .c-teal{--c:var(--teal);--on:#10202a} .c-sun{--c:var(--sun);--on:#2a1d00}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+nav{display:flex;align-items:center;gap:26px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px/1 var(--display);text-decoration:none;margin-right:auto}
+.logo{display:grid;grid-template-columns:repeat(4,5px);gap:3px;align-items:end;height:22px}
+.logo i{display:block;border-radius:2px}
+.logo i:nth-child(1){height:10px;background:var(--violet)} .logo i:nth-child(2){height:22px;background:var(--pink)}
+.logo i:nth-child(3){height:15px;background:var(--teal)} .logo i:nth-child(4){height:19px;background:var(--sun)}
+nav a.link{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+nav a.link:hover{color:var(--violet)}
+.theme{background:var(--panel);border:2px solid var(--ink);border-radius:30px;padding:6px 14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.theme:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+@media (max-width:760px){nav a.link{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hi{font-weight:700;font-size:19px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hi .pill{font-size:14px;font-weight:700;padding:4px 12px;border-radius:30px;background:var(--panel);border:2px solid var(--line)}
+.hi .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22C55E;margin-right:6px;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+h1.bars{font:800 clamp(28px,3.9vw,54px)/1 var(--display);letter-spacing:-.02em;display:grid;gap:10px;justify-items:start}
+h1.bars span{position:relative;display:inline-block;padding:.16em .32em .2em;color:var(--on);z-index:0}
+h1.bars span::before{content:"";position:absolute;inset:0;background:var(--c);border-radius:12px;z-index:-1;transform-origin:left;animation:grow .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*.12s)}
+@keyframes grow{from{transform:scaleX(0)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:14px;color:var(--muted);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.lead{font-size:19px;color:var(--muted);max-width:32em;margin-top:22px}
+.actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--violet);color:#fff}
+.btn.sun{background:var(--sun);color:#2a1d00}
+.btn.plain{background:var(--panel)}
+@media (max-width:960px){.hero{grid-template-columns:1fr;padding:36px 0 56px}}
+
+/* terminal */
+.term{background:var(--term);color:var(--term-ink);border-radius:20px;border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--pink);overflow:hidden;font:400 14px/1.55 var(--mono)}
+.term-top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.term-top i{width:11px;height:11px;border-radius:50%}
+.term-top b{margin-left:10px;font-weight:600;opacity:.75}
+.term-body{padding:16px 18px 18px}
+.term p.help{font-family:var(--body);font-size:15px;opacity:.85;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);color:var(--term-ink);border-radius:10px;padding:6px 10px;font:600 12.5px var(--mono);cursor:pointer;text-align:left}
+.chips button:hover{border-color:var(--sun);color:var(--sun)}
+.prompt{display:flex;gap:8px;align-items:center;border-top:1px dashed rgba(255,255,255,.18);padding-top:12px}
+.prompt label{color:var(--teal);font-weight:600}
+.prompt input{flex:1;background:transparent;border:0;color:var(--term-ink);font:inherit;min-width:0}
+.prompt input:focus{outline:none}
+.prompt:focus-within{outline:2px solid var(--sun);outline-offset:6px;border-radius:4px}
+.out{min-height:178px;max-height:250px;overflow:auto;margin-top:12px}
+.out .q{color:var(--sun)}
+.out table{border-collapse:collapse;margin:6px 0 4px;width:100%}
+.out th{text-align:left;color:var(--teal);font-weight:600;padding:2px 14px 4px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.out td{padding:3px 14px 3px 0;vertical-align:top}
+.out .meta{opacity:.6;font-size:12.5px}
+.out .err{color:var(--pink)}
+.caret{display:inline-block;width:8px;height:15px;background:var(--term-ink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* marquee */
+.strip{background:var(--ink);color:var(--bg);overflow:hidden;transform:rotate(-1.5deg);margin:8px -20px 0;border-block:3px solid var(--ink)}
+.track{display:flex;gap:0;width:max-content;animation:slide 38s linear infinite;padding:14px 0}
+.track span{font:700 18px var(--display);padding:0 22px;white-space:nowrap;display:inline-flex;align-items:center;gap:22px}
+.track span::after{content:"";width:14px;height:14px;border-radius:4px;background:var(--c);transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.strip:hover .track{animation-play-state:paused}
+
+/* sections */
+section.block{padding:96px 0 40px}
+.sec-head{margin-bottom:40px;max-width:760px}
+.sec-head h2{font:800 clamp(30px,3.6vw,48px)/1.08 var(--display);letter-spacing:-.02em;margin-bottom:14px}
+.sec-head p{color:var(--muted);font-size:18px;max-width:38em}
+.sec-head .tag{display:inline-block;font-weight:700;font-size:14px;padding:4px 12px;border-radius:30px;background:var(--c);color:var(--on);margin-bottom:14px;transform:rotate(-2deg)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{font-size:20px;line-height:1.55;margin-bottom:16px;max-width:32em}
+.about p.soft{color:var(--muted);font-size:18px}
+.stickers{position:relative;min-height:330px}
+.sticker{position:absolute;padding:18px 22px;border-radius:20px;background:var(--c);color:var(--on);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:grab;user-select:none;touch-action:none;transition:box-shadow .15s}
+.sticker:active{cursor:grabbing;box-shadow:9px 9px 0 var(--ink)}
+.sticker strong{display:block;font:800 30px/1.05 var(--display)}
+.sticker span{font-weight:700;font-size:15px}
+.stickers .hint{position:absolute;bottom:-8px;right:0;font-size:14px;color:var(--muted);font-weight:600}
+@media (max-width:960px){.about{grid-template-columns:1fr}.stickers{min-height:360px}}
+@media (max-width:620px){.stickers{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.sticker{position:relative;left:auto!important;top:auto!important;cursor:default;padding:14px 16px}.sticker strong{font-size:22px}.stickers .hint{display:none}}
+
+/* timeline */
+.tl{background:var(--panel);border:2.5px solid var(--ink);border-radius:22px;padding:24px 24px 8px;overflow-x:auto;box-shadow:6px 6px 0 var(--violet)}
+.tl svg{display:block;min-width:780px;width:100%;height:auto}
+.tl .bar{cursor:pointer}
+.tl .bar:focus{outline:none}
+.tl .bar:focus-visible rect{stroke:var(--ink);stroke-width:3}
+.tl .bar:hover rect{filter:brightness(1.08)}
+.detail{display:grid;grid-template-columns:300px 1fr;gap:40px;margin-top:30px;min-height:140px}
+.detail .when strong{display:block;font:700 22px/1.2 var(--display);margin-bottom:8px}
+.detail .when{color:var(--muted)}
+.detail .chip{display:inline-block;margin-top:10px;font-weight:700;font-size:13px;padding:3px 10px;border-radius:20px;background:var(--c);color:var(--on)}
+.detail ul{list-style:none;display:grid;gap:10px;max-width:38em}
+.detail li{padding-left:26px;position:relative}
+.detail li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:12px;border-radius:4px;background:var(--c);transform:rotate(45deg)}
+@media (max-width:900px){.detail{grid-template-columns:1fr;gap:12px}}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{border:2.5px solid var(--ink);background:var(--panel);border-radius:30px;padding:7px 16px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.filters button::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c,var(--ink))}
+.filters button[aria-pressed=true]{background:var(--c,var(--ink));color:var(--on,var(--bg))}
+.filters button[aria-pressed=true]::before{background:currentColor}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--panel);border:2.5px solid var(--ink);border-radius:26px;padding:34px;box-shadow:8px 8px 0 var(--pink);margin-bottom:34px;transition:opacity .3s}
+.feature h3{font:800 28px/1.15 var(--display);letter-spacing:-.01em;margin:12px 0 14px}
+.feature p{color:var(--muted);margin-bottom:14px}
+.ttag{display:inline-block;font-weight:700;font-size:13px;padding:3px 11px;border-radius:20px;background:var(--c);color:var(--on)}
+.steps{list-style:none;display:grid;gap:10px;margin:18px 0}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li b{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 13px var(--display);background:var(--c);color:var(--on)}
+.tools{font-size:15px;color:var(--muted)}
+.tools b{color:var(--ink)}
+.monitor{background:var(--term);color:var(--term-ink);border-radius:20px;padding:20px;align-self:start;border:2.5px solid var(--ink)}
+.monitor canvas{width:100%;height:180px;display:block}
+.seg{display:inline-flex;border-radius:12px;overflow:hidden;margin-bottom:14px;border:2px solid rgba(255,255,255,.25)}
+.seg button{border:0;background:transparent;color:var(--term-ink);font-weight:700;padding:8px 16px;cursor:pointer}
+.seg button[aria-pressed=true][data-state=calm]{background:var(--teal);color:#10202a}
+.seg button[aria-pressed=true][data-state=stressed]{background:var(--pink);color:#fff}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.readout > div{border-top:1px solid rgba(255,255,255,.15);padding-top:10px}
+.readout span{display:block;font-size:13px;opacity:.7}
+.readout strong{font:700 21px/1.25 var(--display)}
+.prob{height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.prob i{display:block;height:100%;background:var(--teal);transition:width .6s,background .3s}
+.small{font-size:13px;opacity:.7;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tile{background:var(--panel);border:2.5px solid var(--ink);border-radius:20px;padding:22px;position:relative;overflow:hidden;transition:transform .2s,opacity .3s}
+.tile::before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--c)}
+.tile:hover{transform:rotate(-1deg) translateY(-3px)}
+.tile .yr{font-weight:700;color:var(--muted);font-size:14px;margin:6px 0 4px}
+.tile h4{font:700 18px/1.25 var(--display);margin-bottom:8px}
+.tile p{color:var(--muted);font-size:15.5px}
+.tile .built{font-size:14px;margin-top:12px;font-weight:600}
+.dim{opacity:.18}
+@media (max-width:960px){.feature{grid-template-columns:1fr;padding:24px}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+
+/* game */
+.game{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;background:var(--panel);border:2.5px solid var(--ink);border-radius:26px;padding:30px;box-shadow:8px 8px 0 var(--sun)}
+.game canvas{width:100%;height:300px;display:block}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:10px}
+.ctrl label{font-weight:700}
+.ctrl output{font:700 22px var(--display);min-width:3.2em;text-align:right;color:var(--violet)}
+input[type=range]{width:100%;accent-color:var(--violet);height:30px}
+.score{display:grid;gap:14px;align-content:start}
+.score .card{border-radius:18px;padding:18px;background:var(--c);color:var(--on);border:2.5px solid var(--ink)}
+.score .card span{font-weight:700;font-size:14px;opacity:.85}
+.score .card strong{display:block;font:800 34px/1.1 var(--display)}
+.msg{font:700 18px/1.35 var(--display);min-height:3.2em}
+.rules{color:var(--muted);font-size:15px}
+@media (max-width:900px){.game{grid-template-columns:1fr;padding:20px}.score{grid-template-columns:1fr 1fr}.score .msg,.score .rules,.score .btn{grid-column:1/-1}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill{border-radius:22px;padding:24px;background:var(--c);color:var(--on);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.skill:nth-child(odd){transform:rotate(-1deg)} .skill:nth-child(even){transform:rotate(1deg)}
+.skill h3{font:800 20px/1.2 var(--display);margin-bottom:14px}
+.skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skill li{background:rgba(255,255,255,.22);border-radius:10px;padding:4px 10px;font-weight:600;font-size:15px}
+.c-teal .skill li,.skill.c-teal li,.skill.c-sun li{background:rgba(0,0,0,.08)}
+@media (max-width:960px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.skills{grid-template-columns:1fr}}
+.certs{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.cert{display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.cert i{width:36px;height:36px;border-radius:10px;background:var(--c);display:grid;place-items:center;font:800 12px var(--display);color:var(--on);font-style:normal}
+.cert b{display:block;font-size:15px}
+.cert span{font-size:13.5px;color:var(--muted)}
+
+/* writing */
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.post{display:block;text-decoration:none;padding:28px;border-radius:24px;background:var(--panel);border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--c);transition:transform .15s,box-shadow .15s}
+.post:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--c)}
+.post .react{font-weight:700;color:var(--c);font-size:15px}
+.post h3{font:800 23px/1.2 var(--display);margin:8px 0 10px}
+.post p{color:var(--muted)}
+@media (max-width:720px){.posts{grid-template-columns:1fr}}
+
+/* contact */
+.contact{margin-top:60px;background:var(--violet);color:#fff;border-radius:36px;padding:64px 48px;position:relative;overflow:hidden;border:2.5px solid var(--ink)}
+.contact h2{font:800 clamp(32px,4.6vw,60px)/1.05 var(--display);letter-spacing:-.02em;max-width:13em;margin-bottom:28px;position:relative}
+.contact .mail{font:700 clamp(18px,2.4vw,28px) var(--display);color:#fff;word-break:break-all}
+.contact .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;position:relative}
+.contact .links{display:flex;gap:22px;margin-top:26px;font-weight:700;position:relative}
+.contact .blob{position:absolute;border-radius:50%;opacity:.9}
+@media (max-width:620px){.contact{padding:40px 24px;border-radius:26px}}
+footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:14px;font-weight:700;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Simran</a>
+  <a class="link" href="#journey">Journey</a>
+  <a class="link" href="#projects">Projects</a>
+  <a class="link" href="#play">Play</a>
+  <a class="link" href="#contact">Contact</a>
+  <button class="theme" id="theme">Dark mode</button>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="hi">Hi, I'm Simran Maurya 👋 <span class="pill"><span class="dot"></span>Data analyst at Google</span></p>
+      <h1 class="bars" aria-label="I turn raw data into dashboards, models and stories.">
+        <span class="c-violet" style="--i:0" aria-hidden="true">I turn raw data</span>
+        <span class="c-teal" style="--i:1" aria-hidden="true">into dashboards,</span>
+        <span class="c-pink" style="--i:2" aria-hidden="true">models</span>
+        <span class="c-sun" style="--i:3" aria-hidden="true">and stories.</span>
+      </h1>
+      <div class="legend" aria-label="Colour key used across this site">
+        <span class="c-violet">Analysis &amp; SQL</span><span class="c-teal">Dashboards</span><span class="c-pink">Machine learning</span><span class="c-sun">Engineering &amp; writing</span>
+      </div>
+      <p class="lead">These four colours carry through the whole page, so you can see at a glance what kind of work each thing is.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Say hello</a>
+        <a class="btn plain" href="#play">Play the ML game</a>
+      </div>
+    </div>
+
+    <div class="term" aria-labelledby="term-title">
+      <div class="term-top"><i style="background:var(--pink)"></i><i style="background:var(--sun)"></i><i style="background:var(--teal)"></i><b id="term-title">simran.db</b></div>
+      <div class="term-body">
+        <p class="help">I'm a data person, so you can query me. Tap a query or type your own.</p>
+        <div class="chips" id="chips"></div>
+        <div class="out" id="out" aria-live="polite"></div>
+        <form class="prompt" id="qform">
+          <label for="q">sql&gt;</label>
+          <input id="q" autocomplete="off" spellcheck="false" placeholder="SELECT * FROM skills;">
+          <span class="caret" aria-hidden="true"></span>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="strip" aria-label="Highlights"><div class="track" id="track"></div></div>
+
+<section class="block"><div class="wrap about">
+  <div>
+    <div class="sec-head" style="margin-bottom:22px"><span class="tag c-sun">About me</span><h2>Engineer by training, storyteller by choice.</h2></div>
+    <p>I started in electrical engineering with an M.Tech in power electronics from MIT Manipal. At Philips I moved from simulating hardware to building the dashboards the team used to decide things. I liked that part best, so I made it my job.</p>
+    <p class="soft">Since then I've built ML models at Intellipaat and now analyse data at Google. I also write about machine learning in plain words for people who are just starting out.</p>
+  </div>
+  <div class="stickers" id="stickers">
+    <div class="sticker c-violet" style="left:4%;top:6%;rotate:-6deg"><strong>Google</strong><span>Data analyst, Bengaluru</span></div>
+    <div class="sticker c-pink" style="left:46%;top:0;rotate:5deg"><strong>GATE</strong><span>Qualified engineer</span></div>
+    <div class="sticker c-teal" style="left:12%;top:44%;rotate:4deg"><strong class="tnum">3,100+</strong><span>LinkedIn followers</span></div>
+    <div class="sticker c-sun" style="left:52%;top:50%;rotate:-4deg"><strong>2 degrees</strong><span>M.Tech + PG in data science</span></div>
+    <span class="hint">These stickers move. Drag them around.</span>
+  </div>
+</div></section>
+
+<section class="block" id="journey"><div class="wrap">
+  <div class="sec-head"><span class="tag c-teal">Journey</span><h2>Eleven years, one timeline.</h2><p>Each bar is coloured by the kind of work. Watch it move from yellow (engineering) to teal, pink and violet (data). Select a bar to read more.</p></div>
+  <div class="tl"><svg id="timeline"></svg></div>
+  <div class="detail" aria-live="polite" id="detail"><div class="when" id="d-when"></div><ul id="d-list"></ul></div>
+</div></section>
+
+<section class="block" id="projects"><div class="wrap">
+  <div class="sec-head"><span class="tag c-pink">Projects</span><h2>Things I've built.</h2><p>Filter by colour to see one kind of work.</p></div>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button class="c-violet" aria-pressed="false" data-f="violet">Analysis</button>
+    <button class="c-teal" aria-pressed="false" data-f="teal">Dashboards</button>
+    <button class="c-pink" aria-pressed="false" data-f="pink">Machine learning</button>
+    <button class="c-sun" aria-pressed="false" data-f="sun">Engineering</button>
+  </div>
+
+  <article class="feature c-pink" data-cat="pink">
+    <div>
+      <span class="ttag">Machine learning · featured</span>
+      <h3>Reading stress from a heartbeat</h3>
+      <p>Wearables shine light through skin to track blood flow. This signal is called PPG. The gaps between heartbeats, known as heart rate variability (HRV), shrink when you're stressed. I trained a neural network to spot stress from HRV features.</p>
+      <ol class="steps">
+        <li><b>1</b>Cleaned noisy and missing sensor readings</li>
+        <li><b>2</b>Used correlation analysis to choose the HRV features that matter</li>
+        <li><b>3</b>Scaled the features with StandardScaler and split them into training and test sets</li>
+        <li><b>4</b>Trained a feedforward neural network in TensorFlow/Keras</li>
+        <li><b>5</b>Evaluated its predictions on the held-out test set</li>
+      </ol>
+      <p class="tools"><b>Tools:</b> Python, Pandas, scikit-learn, TensorFlow, Keras, Matplotlib</p>
+    </div>
+    <div class="monitor">
+      <div class="seg" role="group" aria-label="Simulated state">
+        <button aria-pressed="true" data-state="calm">😌 Calm</button>
+        <button aria-pressed="false" data-state="stressed">😰 Stressed</button>
+      </div>
+      <canvas id="ppg" role="img" aria-label="A simulated PPG pulse wave"></canvas>
+      <div class="readout">
+        <div><span>Heart rate</span><strong class="tnum" id="hr">70 bpm</strong></div>
+        <div><span>HRV (RMSSD)</span><strong class="tnum" id="hrv">48 ms</strong></div>
+        <div><span id="predlabel">Model says calm</span><strong class="tnum" id="pred">91%</strong><div class="prob"><i id="probbar" style="width:91%"></i></div></div>
+      </div>
+      <p class="small">Try the buttons. This is a simulated signal with an illustrative classifier, not the trained model.</p>
+    </div>
+  </article>
+
+  <div class="grid" id="tiles"></div>
+</div></section>
+
+<section class="block" id="play"><div class="wrap">
+  <div class="sec-head"><span class="tag c-violet">Play</span><h2>Can you train a model in 5 steps?</h2><p>Gradient descent walks down a loss curve to find the best weight. The learning rate sets how big each step is. Pick one and press Train. Get the ball into the valley in 5 steps or fewer.</p></div>
+  <div class="game">
+    <div>
+      <canvas id="gd" role="img" aria-label="Gradient descent on a loss curve"></canvas>
+      <div class="ctrl">
+        <label for="lr">Learning rate</label>
+        <input type="range" id="lr" min="0.02" max="1.04" step="0.01" value="0.08">
+        <output id="lrv" for="lr" class="tnum">0.08</output>
+      </div>
+    </div>
+    <div class="score">
+      <div class="card c-violet"><span>Steps this run</span><strong class="tnum" id="steps">0</strong></div>
+      <div class="card c-sun"><span>Your best</span><strong class="tnum" id="best">–</strong></div>
+      <p class="msg" id="msg" aria-live="polite">Pick a learning rate and press Train.</p>
+      <button class="btn primary" id="train" style="justify-content:center">Train the model</button>
+      <p class="rules">This game comes from my most-read LinkedIn post, on learning rate, which got 395 reactions.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="skills"><div class="wrap">
+  <div class="sec-head"><span class="tag c-violet">Skills</span><h2>My toolkit, colour-coded.</h2></div>
+  <div class="skills">
+    <div class="skill c-violet"><h3>Analysis &amp; SQL</h3><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>SQL</li><li>MySQL</li><li>Statistics</li><li>EDA</li><li>Data cleaning</li></ul></div>
+    <div class="skill c-teal"><h3>Dashboards</h3><ul><li>Power BI</li><li>Tableau</li><li>Qlik Sense</li><li>Excel</li><li>Matplotlib</li></ul></div>
+    <div class="skill c-pink"><h3>Machine learning</h3><ul><li>Predictive modelling</li><li>Deep learning</li><li>TensorFlow</li><li>Keras</li><li>NLP</li><li>scikit-learn</li></ul></div>
+    <div class="skill c-sun"><h3>Engineering &amp; writing</h3><ul><li>Power electronics</li><li>MATLAB</li><li>CST Studio</li><li>Microcontrollers</li><li>Data storytelling</li></ul></div>
+  </div>
+  <div class="certs">
+    <div class="cert c-pink"><i>DS</i><div><b>Certified Data Scientist</b><span>Intellipaat, 2024</span></div></div>
+    <div class="cert c-pink"><i>AI</i><div><b>Artificial Intelligence</b><span>Intellipaat, 2024</span></div></div>
+    <div class="cert c-teal"><i>BI</i><div><b>Data visualisation with Power BI</b><span>Intellipaat, 2024</span></div></div>
+    <div class="cert c-violet"><i>SQL</i><div><b>SQL</b><span>Intellipaat, 2023</span></div></div>
+    <div class="cert c-pink"><i>BCG</i><div><b>Data Science Job Simulation</b><span>BCG on Forage, 2025</span></div></div>
+    <div class="cert c-teal"><i>D</i><div><b>Data Analytics Job Simulation</b><span>Deloitte Australia on Forage, 2025</span></div></div>
+  </div>
+</div></section>
+
+<section class="block" id="writing"><div class="wrap">
+  <div class="sec-head"><span class="tag c-sun">Writing</span><h2>I explain ML in plain words.</h2><p>These are my two most-liked LinkedIn posts.</p></div>
+  <div class="posts">
+    <a class="post c-violet" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react tnum">♥ 395 reactions</span><h3>Learning rate, explained</h3><p>Why the step size decides whether gradient descent finds the minimum, crawls toward it or bounces right past it. The game above is based on it.</p></a>
+    <a class="post c-pink" data-li="recent-activity/all/" href="#" target="_blank" rel="noopener"><span class="react tnum">♥ 103 reactions</span><h3>Detecting stress with neural networks</h3><p>A walkthrough of my PPG project, from classification and heart rate variability to cleaning the data and building the model in Keras.</p></a>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <section class="contact" id="contact">
+    <span class="blob" style="width:220px;height:220px;background:var(--pink);right:-60px;top:-70px"></span>
+    <span class="blob" style="width:140px;height:140px;background:var(--sun);right:120px;bottom:-60px"></span>
+    <span class="blob" style="width:90px;height:90px;background:var(--teal);right:40px;bottom:90px"></span>
+    <h2>Got data that needs a story? Let's talk.</h2>
+    <div class="row">
+      <a class="mail" id="mail" href="#"></a>
+      <button class="btn sun" id="copy">Copy email</button>
+    </div>
+    <div class="links" id="links"></div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Simran Maurya</span><span>Made with Python-sized curiosity and hosted on GitHub Pages</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== Edit your details here ===== */
+const CONFIG = {
+  email: "simranmaurya97@gmail.com",
+  linkedin: "https://www.linkedin.com/in/simran-271848184/",
+  github: "",   // e.g. "https://github.com/your-username" (leave empty to hide)
+  resume: ""    // e.g. "resume.pdf" uploaded next to this file (leave empty to hide)
+};
+/* ================================== */
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const COL = k => css("--" + k);
+$("#yr").textContent = new Date().getFullYear();
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("show"),1900); }
+
+/* confetti */
+const cf = $("#confetti"); let parts = [], cfRun = false;
+function confetti(x = innerWidth/2, y = innerHeight/3){
+  if (reduce) return;
+  const cols = ["violet","pink","teal","sun"].map(COL);
+  for (let i=0;i<120;i++) parts.push({x,y,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,r:Math.random()*6+4,c:cols[i%4],a:Math.random()*6,va:(Math.random()-.5)*.4,life:0});
+  if (!cfRun){ cfRun = true; requestAnimationFrame(cfTick); }
+}
+function cfTick(){
+  const d = devicePixelRatio||1; cf.width = innerWidth*d; cf.height = innerHeight*d; const c = cf.getContext("2d"); c.scale(d,d);
+  parts.forEach(p=>{ p.vy+=.35; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va; p.life++;
+    c.save(); c.translate(p.x,p.y); c.rotate(p.a); c.fillStyle=p.c; c.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); c.restore(); });
+  parts = parts.filter(p=>p.y < innerHeight+40 && p.life < 240);
+  if (parts.length) requestAnimationFrame(cfTick); else { cfRun = false; c.clearRect(0,0,cf.width,cf.height); }
+}
+
+/* contact */
+$("#mail").textContent = CONFIG.email; $("#mail").href = "mailto:" + CONFIG.email;
+[["LinkedIn", CONFIG.linkedin], ["GitHub", CONFIG.github], ["Download résumé", CONFIG.resume]].filter(l=>l[1]).forEach(([t,h])=>{
+  const a = document.createElement("a"); a.href = h; a.textContent = t; if (h.startsWith("http")){ a.target="_blank"; a.rel="noopener"; } $("#links").append(a); });
+document.querySelectorAll("[data-li]").forEach(a => a.href = CONFIG.linkedin + a.dataset.li);
+$("#copy").onclick = async e => { try{ await navigator.clipboard.writeText(CONFIG.email); toast("Email copied. Talk soon!"); }catch{ toast(CONFIG.email); } const r=e.target.getBoundingClientRect(); confetti(r.left+r.width/2, r.top); };
+
+/* theme */
+const themeBtn = $("#theme");
+function setTheme(t){ document.documentElement.dataset.theme = t; themeBtn.textContent = t==="dark" ? "Light mode" : "Dark mode"; try{localStorage.setItem("theme",t)}catch{} redrawAll(); }
+let saved=null; try{ saved=localStorage.getItem("theme"); }catch{}
+themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
+
+/* marquee */
+const hl = [["Data analyst at Google","violet"],["GATE qualified","sun"],["M.Tech, MIT Manipal","sun"],["Ex-Philips","teal"],["Power BI · Tableau · Qlik","teal"],["Neural networks in Keras","pink"],["3,100+ LinkedIn followers","violet"],["PG in Data Science & AI","pink"]];
+const one = hl.map(([t,c])=>`<span class="c-${c}">${t}</span>`).join("");
+$("#track").innerHTML = one + one;
+
+/* ===== SQL terminal ===== */
+const career = [["Data analyst","Google","2026 – now"],["Data scientist intern","Intellipaat","2023 – 24"],["Product engineer","Philips","2022 – 23"],["Data analyst intern","Philips","2021 – 22"]];
+const facts = [
+  "Went from designing power converters to designing dashboards.",
+  "My post explaining learning rate got 395 reactions.",
+  "Built a voice-controlled home automation system with an Arduino in 2018.",
+  "Cleared GATE, India's national exam for engineering graduates.",
+  "Holds two postgraduate qualifications: an M.Tech and a PG in data science.",
+  "Has used three BI tools in real work: Power BI, Tableau and Qlik Sense."
+];
+const QUERIES = [
+  {sql:"SELECT * FROM about_me;", run:()=>tbl(["field","value"],[["name","Simran Maurya"],["role","Data analyst @ Google"],["city","Bengaluru"],["superpower","Turning data into stories"]])},
+  {sql:"SELECT role, company FROM career;", run:()=>tbl(["role","company","years"],career)},
+  {sql:"SELECT * FROM skills;", run:()=>tbl(["colour","tools"],[["violet","Python, SQL, Pandas, stats"],["teal","Power BI, Tableau, Qlik"],["pink","ML, deep learning, Keras"],["yellow","Power electronics, MATLAB"]])},
+  {sql:"SELECT fun_fact FROM me ORDER BY RANDOM() LIMIT 1;", run:()=>tbl(["fun_fact"],[[facts[Math.floor(Math.random()*facts.length)]]])},
+  {sql:"SELECT * FROM inbox WHERE sender = 'you';", run:()=>`<div class="meta">0 rows returned.</div><div>Let's change that: <a href="mailto:${CONFIG.email}" style="color:var(--sun)">${CONFIG.email}</a></div>`},
+];
+function tbl(h, rows){ return `<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="meta">${rows.length} row${rows.length>1?"s":""} in 0.0${Math.floor(Math.random()*8)+1}s</div>`; }
+const norm = s => s.toLowerCase().replace(/;|\s+/g," ").trim();
+function runQ(sql){
+  const n = norm(sql); let res;
+  const hit = QUERIES.find(q => norm(q.sql) === n)
+    || (n.includes("fun") && QUERIES[3]) || (n.includes("skill") && QUERIES[2]) || (n.includes("career")||n.includes("experience")||n.includes("job")) && QUERIES[1]
+    || (n.includes("about")||n.includes("simran")) && QUERIES[0] || (n.includes("inbox")||n.includes("hire")||n.includes("contact")) && QUERIES[4];
+  if (n.startsWith("drop") || n.startsWith("delete")) res = `<div class="err">Nice try 😄 This database is read-only.</div>`;
+  else res = hit ? hit.run() : `<div class="err">Table not found. Try one of the queries above, or ask about skills, career or fun facts.</div>`;
+  $("#out").innerHTML = `<div class="q">sql&gt; ${sql.replace(/</g,"&lt;")}</div>` + res;
+}
+QUERIES.forEach(q => { const b = document.createElement("button"); b.textContent = q.sql; b.onclick = () => runQ(q.sql); $("#chips").append(b); });
+$("#qform").onsubmit = e => { e.preventDefault(); const v = $("#q").value.trim(); if (v){ runQ(v); $("#q").value = ""; } };
+runQ(QUERIES[0].sql);
+
+/* ===== draggable stickers ===== */
+document.querySelectorAll(".sticker").forEach(s => {
+  s.tabIndex = 0;
+  s.addEventListener("pointerdown", e => {
+    if (innerWidth <= 620) return;
+    const box = $("#stickers").getBoundingClientRect(), sx = e.clientX - s.offsetLeft, sy = e.clientY - s.offsetTop;
+    s.setPointerCapture(e.pointerId); s.style.zIndex = ++dragZ;
+    const move = ev => { s.style.left = Math.max(-10, Math.min(box.width - s.offsetWidth + 10, ev.clientX - sx)) + "px"; s.style.top = Math.max(-10, Math.min(box.height - s.offsetHeight, ev.clientY - sy)) + "px"; };
+    const up = () => { s.removeEventListener("pointermove", move); s.removeEventListener("pointerup", up); };
+    s.addEventListener("pointermove", move); s.addEventListener("pointerup", up);
+  });
+});
+let dragZ = 5;
+
+/* ===== canvas helper ===== */
+function fit(c){ const r=c.getBoundingClientRect(), d=devicePixelRatio||1; c.width=r.width*d; c.height=r.height*d; const x=c.getContext("2d"); x.setTransform(d,0,0,d,0,0); return [x,r.width,r.height]; }
+
+/* ===== timeline ===== */
+const T0=2015, T1=2027;
+const items = [
+  {row:0,a:2015.5,b:2019.4,c:"sun",cat:"Engineering",short:"B.E.",label:"B.E. Electrical & Electronics",org:"Shri Shankaracharya Technical Campus, Bhilai",when:"2015 – 2019",pts:["Bachelor's in electrical and electronics engineering","Built voice-controlled and IoT home automation projects with Arduino and NodeMCU"]},
+  {row:0,a:2020.0,b:2022.45,c:"sun",cat:"Engineering",short:"M.Tech",label:"M.Tech Power Electronics",org:"Manipal Institute of Technology",when:"Jan 2020 – Jun 2022 · CGPA 8.09",pts:["Master's in power electronics and drives","Used MATLAB for power electronics coursework and projects","Built a power factor correction system with a PIC microcontroller"]},
+  {row:0,a:2023.45,b:2024.45,c:"pink",cat:"Machine learning",short:"PG",label:"Exec. PG, Data Science & AI",org:"IIT Roorkee iHub with Intellipaat",when:"Jun 2023 – Jun 2024",pts:["Executive postgraduate programme in data science and AI","Statistics, machine learning, deep learning, NLP and Power BI","Certified Data Scientist"]},
+  {row:1,a:2021.6,b:2022.6,c:"teal",cat:"Dashboards",short:"Intern",label:"Data analyst intern",org:"Philips, Pune",when:"Aug 2021 – Aug 2022",pts:["Built dashboards in Microsoft Power BI","Turned data into reports and presentations","Where I found out I wanted to work in data"]},
+  {row:1,a:2022.6,b:2023.4,c:"sun",cat:"Engineering",short:"Philips",label:"Product engineer",org:"Philips, Pune",when:"Aug 2022 – May 2023",pts:["Full-time product engineer in the electrical team","Ran electromagnetic simulations in CST Microwave Studio","Presented results to the team"]},
+  {row:1,a:2023.45,b:2024.5,c:"pink",cat:"Machine learning",short:"Intellipaat",label:"Data scientist intern",org:"Intellipaat, remote",when:"Jun 2023 – Jun 2024",pts:["Built predictive models and visualisations in Python","Applied machine learning and statistics across 20+ tools and techniques","Started writing ML explainers on LinkedIn"]},
+  {row:1,a:2026.17,b:2026.97,c:"violet",cat:"Analysis",short:"Google",label:"Data analyst",org:"Google, Bengaluru",when:"Mar 2026 – present",pts:["Data analyst apprentice, on site in Bengaluru"]},
+];
+let sel = 6;
+function drawTL(){
+  const W=1100,H=196,L=110,R=20, sx=y=>L+(y-T0)/(T1-T0)*(W-L-R), rows=[{y:36,n:"Study"},{y:112,n:"Work"}], F='font-family="Figtree, sans-serif"';
+  let s = `<svg id="timeline" viewBox="0 0 ${W} ${H}" role="group" aria-label="Timeline of study and work">`;
+  for (let y=T0;y<=T1;y++){ s+=`<line x1="${sx(y)}" x2="${sx(y)}" y1="14" y2="${H-28}" stroke="${COL("line")}" stroke-width="1.5" stroke-dasharray="3 5"/><text x="${sx(y)}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="600" fill="${COL("muted")}" ${F}>${y}</text>`; }
+  rows.forEach(r=> s+=`<text x="0" y="${r.y+27}" font-size="16" font-weight="700" fill="${COL("ink")}" ${F}>${r.n}</text>`);
+  items.forEach((it,i)=>{
+    const y=rows[it.row].y, x=sx(it.a), w=sx(it.b)-sx(it.a), on=i===sel, dark=(it.c==="teal"||it.c==="sun");
+    s+=`<g class="bar" tabindex="0" role="button" aria-pressed="${on}" aria-label="${it.label}, ${it.org}, ${it.when}" data-i="${i}">
+      <rect x="${x+3}" y="${y+(on?6:4)}" width="${w}" height="42" rx="10" fill="${COL("ink")}"/>
+      <rect x="${x}" y="${y}" width="${w}" height="42" rx="10" fill="${COL(it.c)}" stroke="${COL("ink")}" stroke-width="${on?3:2}" transform="translate(${on?-2:0},${on?-2:0})"/>
+      <text x="${x+12-(on?2:0)}" y="${y+27-(on?2:0)}" font-size="14" font-weight="700" fill="${dark?"#1F1147":"#fff"}" ${F}>${w>200?it.label:it.short}</text></g>`;
+  });
+  s+=`</svg>`;
+  $("#timeline").outerHTML = s;
+  document.querySelectorAll(".bar").forEach(b=>{
+    const pick=()=>{ sel=+b.dataset.i; drawTL(); showDetail(); document.querySelector(`.bar[data-i="${sel}"]`).focus(); };
+    b.addEventListener("click",pick); b.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();} });
+  });
+}
+function showDetail(){
+  const it=items[sel]; $("#detail").className="detail c-"+it.c;
+  $("#d-when").innerHTML=`<strong>${it.label}</strong>${it.org}<br><span class="tnum">${it.when}</span><br><span class="chip">${it.cat}</span>`;
+  $("#d-list").innerHTML=it.pts.map(p=>`<li>${p}</li>`).join("");
+}
+
+/* ===== project tiles + filter ===== */
+const tiles = [
+  {c:"pink",yr:"2025",t:"BCG data science job simulation",d:"Data science tasks on a simulated BCG client project.",b:"Python · Forage"},
+  {c:"teal",yr:"2025",t:"Deloitte data analytics job simulation",d:"Data analysis and a Tableau dashboard for a simulated client.",b:"Tableau · Excel"},
+  {c:"teal",yr:"2021–22",t:"Dashboards at Philips",d:"Dashboards and reports built during my internship.",b:"Power BI"},
+  {c:"sun",yr:"2021",t:"Power factor correction",d:"Corrected power factor automatically with a PIC microcontroller.",b:"PIC · embedded C"},
+  {c:"sun",yr:"2019",t:"IoT smart home security",d:"Controlled home appliances remotely over Wi-Fi.",b:"NodeMCU · Wi-Fi"},
+  {c:"sun",yr:"2018",t:"Voice-controlled home automation",d:"Switched appliances with voice commands sent to an Arduino.",b:"Arduino · Blynk · IFTTT"},
+];
+const catName = {pink:"Machine learning",teal:"Dashboards",sun:"Engineering",violet:"Analysis"};
+$("#tiles").innerHTML = tiles.map(t=>`<article class="tile c-${t.c}" data-cat="${t.c}"><span class="ttag">${catName[t.c]}</span><div class="yr tnum">${t.yr}</div><h4>${t.t}</h4><p>${t.d}</p><div class="built">${t.b}</div></article>`).join("");
+document.querySelectorAll(".filters button").forEach(b=> b.onclick = () => {
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  const f = b.dataset.f; let shown = 0;
+  document.querySelectorAll("[data-cat]").forEach(el=>{ const on = f==="all" || el.dataset.cat===f; el.classList.toggle("dim", !on); if(on) shown++; });
+  if (!shown) toast("More analysis projects coming soon");
+});
+
+/* ===== learning-rate game ===== */
+const gd=$("#gd"), lr=$("#lr"), f=x=>x*x, df=x=>2*x, X0=-2.6, MAX=30, GOAL=0.05;
+let path=[X0], shown=1, timer=null, best=null;
+try{ best = +localStorage.getItem("lrbest") || null; }catch{}
+$("#best").textContent = best ?? "–";
+function compute(){ const a=+lr.value; path=[X0]; let x=X0; for(let i=0;i<MAX;i++){ x-=a*df(x); path.push(x); if(Math.abs(x)<GOAL||Math.abs(x)>9) break; } }
+function drawGD(){
+  const [c,W,H]=fit(gd), pad=28, xmin=-3.2, xmax=3.2, ymax=10.5;
+  const sx=x=>pad+(x-xmin)/(xmax-xmin)*(W-2*pad), sy=y=>H-pad-y/ymax*(H-2*pad);
+  c.clearRect(0,0,W,H);
+  const g=c.createLinearGradient(0,0,W,0); g.addColorStop(0,COL("pink")); g.addColorStop(.5,COL("violet")); g.addColorStop(1,COL("teal"));
+  c.fillStyle=COL("sun"); c.globalAlpha=.3; c.beginPath(); c.ellipse(sx(0),sy(0)+2,sx(GOAL*6)-sx(0)+14,12,0,0,7); c.fill(); c.globalAlpha=1;
+  c.fillStyle=COL("muted"); c.font="600 13px Figtree, sans-serif"; c.fillText("loss",4,pad-6); c.fillText("weight →",W-pad-58,H-6); c.fillText("valley",sx(0)-18,sy(0)+28);
+  c.strokeStyle=g; c.lineWidth=5; c.lineCap="round"; c.beginPath();
+  for(let i=0;i<=200;i++){ const x=xmin+i/200*(xmax-xmin); i?c.lineTo(sx(x),sy(f(x))):c.moveTo(sx(x),sy(f(x))); } c.stroke();
+  const pts=path.slice(0,shown).map(x=>[sx(Math.max(xmin,Math.min(xmax,x))),sy(Math.min(ymax,f(x)))]);
+  c.strokeStyle=COL("ink"); c.lineWidth=1.5; c.setLineDash([5,5]); c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.stroke(); c.setLineDash([]);
+  pts.forEach((p,i)=>{ if(i===pts.length-1) return; c.fillStyle=COL("violet"); c.beginPath(); c.arc(p[0],p[1],4.5,0,7); c.fill(); });
+  const L=pts[pts.length-1]; if(L){ c.fillStyle=COL("sun"); c.strokeStyle=COL("ink"); c.lineWidth=2.5; c.beginPath(); c.arc(L[0],L[1],11,0,7); c.fill(); c.stroke(); }
+  $("#steps").textContent = shown-1;
+}
+function judge(){
+  const n=path.length-1, end=path[n], a=+lr.value; let m;
+  if (Math.abs(end)>9) m="💥 Boom! The loss exploded. That learning rate is far too big.";
+  else if (Math.abs(end)>=GOAL && a>=0.99) m="🏓 Ping-pong! It bounces forever and never lands.";
+  else if (Math.abs(end)>=GOAL) m = a<0.5 ? `🐢 Too slow. ${n} steps and still crawling. Try a bigger rate.` : `🌀 Too jumpy. ${n} steps of zig-zagging. Try a smaller rate.`;
+  else if (n<=5){
+    m = n===1 ? "🎯 One step! That's the perfect rate for this curve." : `🎉 Trained in ${n} steps! You've got it.`;
+    if (best===null || n<best){ best=n; $("#best").textContent=n; try{localStorage.setItem("lrbest",n)}catch{} }
+    const r=gd.getBoundingClientRect(); confetti(r.left+r.width/2, r.top+r.height/2);
+  } else m=`👍 Close! It reached the valley in ${n} steps. Can you do it in 5?`;
+  $("#msg").textContent=m;
+}
+function train(){
+  clearInterval(timer); compute();
+  if (reduce){ shown=path.length; drawGD(); judge(); return; }
+  shown=1; drawGD(); $("#msg").textContent="Training…";
+  timer=setInterval(()=>{ shown++; drawGD(); if(shown>=path.length){ clearInterval(timer); judge(); } },110);
+}
+lr.addEventListener("input",()=>{ $("#lrv").textContent=(+lr.value).toFixed(2); clearInterval(timer); path=[X0]; shown=1; drawGD(); $("#msg").textContent="Ready. Press Train."; });
+$("#train").onclick=train;
+
+/* ===== PPG monitor ===== */
+const ppg=$("#ppg"), STATES={calm:{hr:70,sd:.055},stressed:{hr:98,sd:.012}};
+let state="calm", beats=[], tNow=0, lastT=null;
+function nextRR(){ const s=STATES[state]; return Math.max(.35,60/s.hr+(Math.random()*2-1)*s.sd*1.7); }
+function seed(){ beats=[]; let t=-1; while(t<8){ t+=nextRR(); beats.push(t); } }
+function pulse(d){ if(d<0||d>1) return 0; return Math.exp(-((d-.12)**2)/(2*.045**2))+.42*Math.exp(-((d-.36)**2)/(2*.06**2)); }
+function sig(t){ let v=0; for(const b of beats) v+=pulse(t-b); return v; }
+function stats(){
+  const rr=[]; for(let i=1;i<beats.length;i++) if(beats[i]<=tNow) rr.push(beats[i]-beats[i-1]);
+  const r=rr.slice(-10); if(r.length<3) return;
+  const hr=60/(r.reduce((a,b)=>a+b)/r.length); let sq=0; for(let i=1;i<r.length;i++) sq+=((r[i]-r[i-1])*1000)**2;
+  const rm=Math.sqrt(sq/(r.length-1)), z=.09*rm-.11*(hr-80)-2.2, pc=1/(1+Math.exp(-z)), calm=pc>=.5, p=Math.round((calm?pc:1-pc)*100);
+  $("#hr").textContent=Math.round(hr)+" bpm"; $("#hrv").textContent=Math.round(rm)+" ms";
+  $("#predlabel").textContent="Model says "+(calm?"calm":"stressed"); $("#pred").textContent=p+"%";
+  $("#probbar").style.width=p+"%"; $("#probbar").style.background=calm?COL("teal"):COL("pink");
+}
+function drawPPG(){
+  const [c,W,H]=fit(ppg), win=4; c.clearRect(0,0,W,H);
+  c.strokeStyle="rgba(255,255,255,.08)"; c.lineWidth=1;
+  for(let i=0;i<=8;i++){ const x=W-((tNow%.5)+i*.5)/win*W; c.beginPath(); c.moveTo(x,0); c.lineTo(x,H); c.stroke(); }
+  c.strokeStyle=state==="calm"?COL("teal"):COL("pink"); c.lineWidth=3; c.lineJoin="round"; c.shadowColor=c.strokeStyle; c.shadowBlur=12; c.beginPath();
+  for(let px=0;px<=W;px+=2){ const t=tNow-win+px/W*win, y=H*.84-sig(t)*H*.62; px?c.lineTo(px,y):c.moveTo(px,y); } c.stroke(); c.shadowBlur=0;
+}
+let ppgVisible=true;
+new IntersectionObserver(es=>{ ppgVisible=es[0].isIntersecting; }).observe(ppg);
+function tick(ts){
+  if(lastT===null) lastT=ts; const dt=Math.min(.05,(ts-lastT)/1000); lastT=ts;
+  if(ppgVisible){ tNow+=dt; while(beats[beats.length-1]<tNow+2) beats.push(beats[beats.length-1]+nextRR()); if(beats.length>60) beats=beats.slice(-40);
+    drawPPG(); if(Math.floor(tNow*4)!==Math.floor((tNow-dt)*4)) stats(); }
+  requestAnimationFrame(tick);
+}
+function jumpAhead(){ const last=beats.filter(x=>x<=tNow).pop()||0; beats=[last]; let t=last; tNow+=3; while(t<tNow+2){ t+=nextRR(); beats.push(t); } drawPPG(); stats(); }
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ state=b.dataset.state; document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); if(reduce) jumpAhead(); });
+
+/* init */
+function redrawAll(){ drawGD(); drawTL(); if(reduce) drawPPG(); }
+seed();
+setTheme(saved || "light");
+showDetail(); compute(); path=[X0]; drawGD();
+if(reduce){ jumpAhead(); } else requestAnimationFrame(tick);
+addEventListener("resize",()=>{ drawGD(); if(reduce) drawPPG(); });
+</script>
+</body>
+</html>
