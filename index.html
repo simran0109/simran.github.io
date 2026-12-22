@@ -579,13 +579,16 @@ const CONFIG = {
   // colour: "violet" | "pink" | "teal" | "sun"
   posts: [
     { colour:"pink",   tag:"🤖 Agentic AI", title:'An AI agent asked "May I?" 61,435 times', text:"Good agents don't ask more often. They ask at the right moment.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7540649826179354625/" },
+    { colour:"violet", tag:"📏 Metrics", title:"Your AI agent is not dumb. Your metrics are vague.", text:"When an agent gives a wrong number, often nobody agreed what the metric means. The fix is one definition, one formula and one owner.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7539551282156630018/" },
     { colour:"teal",   tag:"🚨 Explain it like I'm 5", title:"False positive vs false negative", text:'A smoke alarm that rings for burnt toast, and one that stays quiet in a fire. Ask "wrong in which way?"', url:"https://www.linkedin.com/feed/update/urn:li:activity:7539173794301767680/" },
     { colour:"violet", tag:"🧮 SQL", title:"Same question, two answers", text:'Why "active customers" gives different numbers, and how one SQL view fixes it for people and AI tools.', url:"https://www.linkedin.com/feed/update/urn:li:activity:7538849685797584897/" },
+    { colour:"pink",   tag:"🧩 Agent frameworks", title:"LangGraph, AutoGen and CrewAI, explained", text:"The control freak, the group chat and the org chart: three agent frameworks explained like you're 5.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7509241140685049856/" },
+    { colour:"teal",   tag:"📊 BI", title:"The BI dashboard is not dying. The pull model is.", text:"How agents could spot a problem and deliver the insight before anyone files a data request.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7501949788993564672/" },
     { colour:"violet", tag:"♥ 395 reactions", title:"Learning rate, explained", text:"Why the step size decides whether gradient descent finds the minimum, crawls toward it or bounces right past it.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7159427931180560384/" },
     { colour:"pink",   tag:"♥ 103 reactions", title:"Detecting stress with neural networks", text:"My PPG project, from heart rate variability to building the model in Keras.", url:"https://www.linkedin.com/feed/update/urn:li:activity:7254808782029901824/" },
     { colour:"teal",   tag:"📰 Article", title:"Data annotation trends: what's next for AI training", text:"Why manual labelling no longer scales, and how AI-assisted, multimodal and GenAI annotation is taking over.", url:"https://www.linkedin.com/pulse/data-annotation-trends-2025-whats-next-ai-training-simran-maurya-ggbsc" },
   ],
-  postsToShow: 6
+  postsToShow: 9
 };
 /* ================================== */
 
@@ -752,6 +755,9 @@ const tiles = [
   {c:"pink",yr:"2024",t:"Heart disease early detection",d:"Decision tree that flags heart disease risk from health parameters and test results.",b:"scikit-learn",u:GH+"Decisiontree-"},
   {c:"pink",yr:"2024",t:"Titanic survival (Kaggle)",d:"Predicted who survived the Titanic from passenger data.",b:"Python · scikit-learn",u:GH+"Titanic_dataset_kaggle"},
   {c:"violet",yr:"2024",t:"Dimensionality reduction with PCA",d:"Shrinking many features into a few components while keeping most of the signal.",b:"scikit-learn",u:GH+"PCA"},
+  {c:"pink",yr:"2024",t:"Clustering with K-Means",d:"Clustered Facebook Live sellers' posts to see whether videos, photos, statuses and links form natural groups.",b:"Python · K-Means",u:GH+"Kmeans"},
+  {c:"pink",yr:"2023",t:"Iris flower prediction",d:"Random forest that tells look-alike iris flowers apart, trained on 80% of the data and tested on the other 20%.",b:"Python · random forest",u:GH+"Iris_flower_prediction_Randomforest"},
+  {c:"violet",yr:"2023",t:"Movie data preprocessing",d:"Cleaned and prepared a Kaggle movie dataset, the first step toward a recommendation system.",b:"Python · data cleaning",u:GH+"Data_preprocessing"},
   {c:"teal",yr:"2021–22",t:"Dashboards at Philips",d:"Dashboards and reports built during my internship.",b:"Power BI"},
   {c:"sun",yr:"2021",t:"Power factor correction",d:"Corrected power factor automatically with a PIC microcontroller.",b:"PIC · embedded C"},
   {c:"sun",yr:"2019",t:"IoT smart home security",d:"Controlled home appliances remotely over Wi-Fi.",b:"NodeMCU · Wi-Fi"},
@@ -785,7 +791,7 @@ async function loadGitHub(){
   }
   repos = repos.filter(r => !r.fork && !CONFIG.hideRepos.map(x=>x.toLowerCase()).includes(r.name.toLowerCase()));
   const byUrl = Object.fromEntries(repos.map(r=>[r.html_url.toLowerCase(), r]));
-  const known = new Set();
+  const known = new Set(["StressLevelDetection"]); // already shown as the featured project
   tiles.forEach(t => { if (!t.u) return; const r = byUrl[t.u.toLowerCase()]; if (r){ known.add(r.name); t.yr = new Date(r.created_at).getFullYear(); t.upd = ago(r.pushed_at); } });
   const fresh = repos.filter(r => !known.has(r.name)).map(r => ({
     c: guessCat(r), yr: new Date(r.created_at).getFullYear(), upd: ago(r.pushed_at), t: pretty(r.name),
