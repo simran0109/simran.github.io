@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Simran, home and 2027 planner</title>
+<meta name="description" content="Simran's personal site and 2027 planner.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1527);--ink:light-dark(#2c1a45,#f5eefc);--soft:light-dark(#6b5a80,#bdaed0);--line:light-dark(#e0d5f0,#43355a);--head:light-dark(#cdb8f5,#503a80);--sun:light-dark(#b3246f,#ff9ccb);--pink:#ff9ecb;--tint:light-dark(#ffe6f2,#4c2a47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-size:26px;line-height:1.1;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+.b{min-height:44px;padding:4px 16px;border:1.5px solid currentColor;border-radius:6px;font-weight:600}
+.p{background:var(--pink);color:#2c1a45;border-color:var(--pink)}
+input:not([type=checkbox],[type=radio]),select{min-height:44px;width:100%;padding:6px 10px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);font-size:16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:70px}
+textarea{font:inherit;color:inherit;width:100%;padding:12px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);font-size:16px;line-height:1.55;resize:vertical}
+a.b{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+</style></head><body class="shut">
+<style>
+.shut .pl{display:none!important}.open .nopl{display:none!important}
+nav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:4}
+nav .w{display:flex;align-items:center;gap:4px 18px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;min-height:48px;display:flex;align-items:center;color:inherit;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}nav a:first-child{font-weight:800;font-size:22px;margin-inline-end:auto}
+#about{background:light-dark(#e3d6ff,#35265a)}
+#about .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,6vw,80px)}
+.shut #about{min-height:calc(100vh - 48px);display:grid;align-items:center}
+#about h1,#about .big{font-size:clamp(40px,7vw,68px)}
+#about p{max-width:56ch;margin-top:14px;font-size:17px;line-height:1.55}#about .lead{font-size:22px;line-height:1.35;font-weight:600}
+#about .act{margin-top:22px}
+.sheet{background:var(--bg);border-radius:10px;overflow:hidden;box-shadow:12px 12px 0 light-dark(#b99cf0,#1c1527);max-width:440px;width:100%;justify-self:center}
+.sheet div{background:var(--pink);color:#2c1a45;font-weight:800;font-size:26px;padding:10px 16px}
+.sheet svg{display:block;width:100%;padding:14px}
+.sheet text{font:600 13px "Anek Latin",sans-serif;fill:var(--ink)}.sheet .o{fill:light-dark(#f0e8ff,#2f2349)}.sheet .f{fill:var(--pink)}.sheet .f+text{fill:#2c1a45}
+@media(max-width:760px){#about .w{grid-template-columns:minmax(0,1fr)}nav .w{gap:4px 16px}}
+</style>
+<nav aria-label="Main"><div class="w"><a href="#about">Simran</a><a class="pl" href="#cald">Calendar</a><a class="pl" href="#ag">Agents</a><a class="pl" href="#goals">Goals</a><a class="pl" href="#jobs">Job search</a><a href="https://simran0109.github.io/simran.github.io/">Portfolio</a></div></nav>
+<section id="about"><div class="w"><div><h1>Hi, I’m Simran</h1>
+<p class="lead">Data Analytics Apprentice at Google. I turn raw data into dashboards, models and stories.</p>
+<p>I started in electrical engineering, with an M.Tech in power electronics from MIT Manipal. At Philips I moved from simulating hardware to building dashboards, and liked that part best, so I made it my job. I also write about machine learning in plain words for people who are just starting out.</p>
+<div class="act"><a class="b p" href="https://simran0109.github.io/simran.github.io/">See my portfolio</a><a class="b" href="https://github.com/simran0109">GitHub</a><button class="b nopl" id="unlock">Open planner</button></div></div>
+<div class="sheet" aria-hidden="true"><div>January 2027</div><svg id="art" viewBox="0 0 350 250"></svg></div></div></section>
+<div class="pl" id="cald">
+<style>
+header{background:var(--head);color:var(--ink);padding-block:20px 16px}
+.top,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1,.big{font-size:clamp(40px,7vw,68px);line-height:1;font-weight:800;font-stretch:80%}
+.bar{margin-top:12px}.bar>div{display:flex;gap:8px}
+.seg{border:1.5px solid currentColor;border-radius:6px;gap:0!important;overflow:hidden}
+.seg button{min-height:44px;padding:4px 14px;font-weight:600}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline-offset:-4px}
+.ar{width:44px;padding:0;font-size:22px}
+#note{background:var(--tint);padding:10px 0}
+</style>
+<header><div class="w">
+<div class="top"><h2 class="big" id="ttl" aria-live="polite">2027</h2><button class="b p" id="add">Add task</button></div>
+<div class="bar"><div><button class="b ar" id="prev" aria-label="Previous">‹</button><button class="b ar" id="next" aria-label="Next">›</button><button class="b" id="today">Today</button></div>
+<div class="seg" id="views" role="group" aria-label="View"><button data-v="week">Week</button><button data-v="month">Month</button><button data-v="quarter">Quarter</button><button data-v="year">Year</button></div></div>
+</div></header>
+<div id="note" role="status"><div class="w" id="notet">Loading your tasks…</div></div>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-block:20px 36px}
+main.full{grid-template-columns:minmax(0,1fr)}main.full aside{display:none}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dn{font-weight:600;font-size:15px;padding:4px 6px;border-bottom:3px solid var(--ink)}
+.dn:nth-child(7){color:var(--sun)}
+.c{min-height:104px;padding:6px;text-align:start;display:flex;flex-direction:column;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line)}
+.c:nth-child(7n){border-inline-end:0}
+.c b{font-size:30px;line-height:1;font-weight:700;font-stretch:80%}
+.su b,.su.m{color:var(--sun)}
+.c span{font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c s{opacity:.65}
+.c i{margin-top:auto;font-style:normal;font-size:13px;color:var(--soft)}
+button.c:hover{background:var(--tint)}
+.c.all{background:var(--pink);color:#2c1a45}.c.all *{color:#2c1a45}
+.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.now b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:4px}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.ms h2{margin-bottom:6px}.ms h2 button{font-weight:700;text-align:start;min-height:32px}
+.m{height:34px;font-size:15px;font-weight:500;text-align:center;border-radius:4px}
+.m.some{background:var(--tint)}.m.all{background:var(--pink);color:#2c1a45}
+.m.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk section{padding:8px;border-inline-end:1px solid var(--line);border-top:3px solid var(--ink)}
+.wk section:last-child{border-inline-end:0}
+.wk h2{font-size:40px;font-weight:800;font-stretch:80%;margin-bottom:8px}.wk h2 small{display:block;font-size:15px;font-weight:600;font-stretch:100%}
+.wk .e{display:none}.wk li{align-items:flex-start}
+li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+li label{flex:1;display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
+.wk label{align-items:flex-start;font-size:15px}
+li small{display:block;font-size:13px;color:var(--soft)}
+input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--pink)}
+input:checked+span{color:var(--soft)}input:checked+span em{text-decoration:line-through}em{font-style:normal;font-weight:500}
+.e{min-height:44px;padding:0 8px;text-decoration:underline;font-size:15px}
+aside h2{font-size:30px}
+.pr{height:8px;background:var(--line);border-radius:4px;margin:8px 0;overflow:hidden}.pr div{height:100%;background:var(--pink)}
+#qf{display:flex;gap:8px;margin-top:14px}
+.em{color:var(--soft);padding:12px 0}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:minmax(0,1fr)}.wk section{border-inline-end:0;padding:10px 0 20px}.wk h2 small{display:inline;margin-inline-end:8px}.wk .e{display:block}}
+@media(max-width:600px){.c{min-height:58px;padding:5px}.c b{font-size:22px}.c span{display:none}.dn{padding-inline:4px}.top .b{padding-inline:14px}.seg{width:100%}.seg button{flex:1;padding-inline:4px}}
+</style>
+<main class="w" id="main"><div id="cal"></div>
+<aside><h2 id="dh"></h2><p id="dp"></p><div class="pr"><div id="db"></div></div><ul id="dl"></ul>
+<form id="qf"><input id="q" aria-label="Add a one-time task to this day" placeholder="Add for this day only" maxlength="120" autocomplete="off"><button class="b">Add</button></form></aside></main>
+<style>
+#ag{background:light-dark(#f0e8ff,#2a2040);padding-block:22px 26px}
+.ha{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+#al li{background:var(--bg);border:0;border-radius:8px;padding:8px 8px 8px 14px;align-items:flex-start}
+#al div{flex:1;overflow-wrap:anywhere}
+#al a{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:700;color:var(--sun)}
+#al li.em{background:none;padding:0}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:15px;font-weight:600;color:var(--sun)}
+@media(min-width:901px){.wk li{flex-wrap:wrap;gap:0}.wk label{flex:1 0 100%}.wk .go{margin-inline-start:28px}}
+</style>
+</div><section id="ag" class="pl"><div class="w"><div class="ha"><h2>My agents</h2><button class="b" id="aa">Add agent link</button></div><ul id="al"></ul></div></section>
+<style>
+#all{padding-block:24px 56px}
+#tl li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 110px auto;gap:14px;min-height:56px}
+#tl .pr{margin:0}
+@media(max-width:600px){#tl li{grid-template-columns:minmax(0,1fr) auto auto;padding-block:6px}#tl .pr{display:none}}
+</style>
+<div id="all" class="w pl"><h2 id="ah">All tasks</h2><ul id="tl"></ul></div>
+<style>
+#goals{background:light-dark(#ffe6f2,#3d2340);padding-block:28px 32px}
+#gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px}
+#gl h3,#jobs h3,#goals h3{font-size:18px;margin:0 0 4px}#gl li{border-color:light-dark(#e9bfd6,#6a4568)}
+#gl label{min-height:44px}#goals label.l{display:block;margin-top:24px}
+#jobs{padding-block:28px 40px}#jc{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:8px}#jc b{font-size:28px;font-weight:800}
+#jl li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:4px 14px;min-height:56px;padding-block:6px}
+#jobs a:not(.b){color:var(--sun);font-weight:700}#dcl li>div{flex:1;padding-block:8px}
+.jd{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px}
+#bk{background:var(--ink);color:var(--bg);padding-block:24px}#bk p{max-width:64ch}#bk .act{margin-top:12px}
+@media(max-width:760px){.jd{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section id="goals" class="pl"><div class="w"><div class="ha"><h2>Goals and notes</h2><button class="b" data-x="goals">Add goal</button></div><div id="gl"></div>
+<label class="l"><h3>Notes</h3><textarea id="nt" rows="7" placeholder="Write anything here. It saves as you type."></textarea></label></div></section>
+<section id="jobs" class="pl"><div class="w"><div class="ha"><h2>Resume and job search</h2><button class="b p" data-x="jobs">Add application</button></div>
+<div class="jd"><div><div id="jc"></div><ul id="jl"></ul></div><div><div class="ha" style="margin:0"><h3>Resume and documents</h3><button class="e" data-x="docs">Add</button></div><ul id="dcl"></ul></div></div></div></section>
+<section id="bk" class="pl"><div class="w"><h2>Backup</h2><p>Everything you add is saved only in this browser. Download a backup regularly, and load it on another phone or laptop to carry on there.</p><div class="act"><button class="b p" id="exp">Download backup</button><button class="b" id="imp">Load backup</button></div></div></section>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Planner backup file">
+<dialog id="ud" aria-labelledby="uh"><form method="dialog" class="fx"><h2 id="uh">Open planner</h2><p>Load your planner file to see your tasks here. What you add stays in this browser and is never uploaded.</p><p id="ue" role="alert" style="color:var(--sun)"></p><div class="act"><button type="button" class="b p" id="ul">Load my file</button><button type="button" class="b" id="uf">Start empty</button><button class="b">Cancel</button></div></form></dialog>
+<dialog id="xd" aria-labelledby="xh"><form id="xf" novalidate><h2 id="xh"></h2><div id="xi" style="display:grid;gap:14px"></div><p id="xe" role="alert" style="color:var(--sun)"></p><div class="act"><button class="b p">Save</button><button type="button" class="b" id="xc">Cancel</button><button type="button" class="b" id="xx" style="margin-inline-start:auto;color:var(--sun)">Delete</button></div></form></dialog>
+<style>
+dialog{width:min(480px,calc(100vw - 24px));border:0;border-radius:10px;padding:20px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog form{max-height:80vh;overflow:auto;padding:4px;display:grid;gap:14px}dialog .l{display:grid;gap:4px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0 0 4px}
+.dy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dy label{position:relative;display:grid;place-items:center;height:44px;border:1.5px solid var(--soft);border-radius:6px;font-size:14px;cursor:pointer}
+.dy input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dy label:has(:checked){background:var(--pink);border-color:var(--pink);color:#2c1a45;font-weight:700}
+.dy label:has(:focus-visible){outline:3px solid var(--ink)}
+.act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#del{margin-inline-start:auto;color:var(--sun)}
+#err{color:var(--sun)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;min-height:48px;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#undo{font-weight:700;text-decoration:underline;min-height:44px}
+</style>
+<dialog id="dlg" aria-labelledby="fh"><form id="f" novalidate><h2 id="fh">Add task</h2>
+<label class="l">Task<input id="ft" maxlength="120" autocomplete="off"></label>
+<label class="l">Repeats<select id="fr"><option value="daily">Every day</option><option value="weekly">Weekly, on chosen days</option><option value="interval">Every few days</option><option value="monthly">Every month</option><option value="quarterly">Every quarter</option><option value="once">Just once</option></select></label>
+<fieldset id="wd"><legend>On these days</legend><div class="dy" id="dy"></div></fieldset>
+<label class="l" id="wn">Number of days between<input id="fn" type="number" min="2" max="180" inputmode="numeric"></label>
+<div class="two"><label class="l"><span id="sl">Starts</span><input id="fs" type="date" min="2027-01-01" max="2027-12-31"></label><label class="l" id="we">Ends (optional)<input id="fe" type="date" min="2027-01-01" max="2027-12-31"></label></div>
+<p id="err" role="alert"></p>
+<div class="act"><button class="b p">Save</button><button type="button" class="b" id="can">Cancel</button><button type="button" class="b" id="del">Delete</button></div></form></dialog>
+<dialog id="ad" aria-labelledby="ath"><form id="af" novalidate><h2 id="ath">Add agent link</h2>
+<label class="l">Name<input id="an" maxlength="80" autocomplete="off"></label>
+<label class="l">Link<input id="au" type="url" inputmode="url" placeholder="https://" maxlength="1000" autocomplete="off"></label>
+<label class="l">What it does (optional)<input id="ao" maxlength="160" autocomplete="off"></label>
+<label class="l">Show on this task (optional)<select id="at"></select></label>
+<p id="ae" role="alert" style="color:var(--sun)"></p>
+<div class="act"><button class="b p">Save</button><button type="button" class="b" id="ac">Cancel</button><button type="button" class="b" id="ax" style="margin-inline-start:auto;color:var(--sun)">Delete</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),MN='January February March April May June July August September October November December'.split(' '),
+WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),p2=n=>String(n).padStart(2,'0'),
+// dates are whole-day numbers, so time zones never shift them
+num=(y,m,d)=>Date.UTC(y,m,d)/864e5,parse=s=>{const a=String(s).split('-').map(Number);return num(a[0],a[1]-1,a[2])},
+P=n=>{const d=new Date(n*864e5);return{y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate(),w:(d.getUTCDay()+6)%7}},
+iso=n=>{const p=P(n);return p.y+'-'+p2(p.m+1)+'-'+p2(p.d)},last=m=>P(num(2027,m+1,0)).d,
+A=num(2027,0,1),Z=num(2027,11,31),clamp=n=>Math.min(Z,Math.max(A,n)),
+now=()=>{const d=new Date();return num(d.getFullYear(),d.getMonth(),d.getDate())};
+let agents=[],aid=null,tasks=[],done={},view='month',sel=clamp(now()),edit=null,db=null,ok={t:false,d:false,a:false},exists={},raw={t:null,d:null,a:null},undoT=null,tm;
+const pend={},chain={};
+
+const due=(t,n)=>{const s=parse(t.start);if(n<s||t.end&&n>parse(t.end))return false;const a=P(s),b=P(n);
+ switch(t.freq){case'daily':return true;case'weekly':return (t.days||[]).includes(b.w+1);case'interval':return (n-s)%(t.every||1)===0;
+ case'monthly':return b.d===Math.min(a.d,last(b.m));case'quarterly':return (b.m-a.m)%3===0&&b.d===Math.min(a.d,last(b.m));default:return n===s}};
+const mk=n=>iso(n).slice(0,7),key=(t,n)=>p2(P(n).d)+'_'+t.id,isDone=(t,n)=>!!(done[mk(n)]||{})[key(t,n)];
+const on=n=>tasks.filter(t=>due(t,n)||isDone(t,n));
+const cnt=n=>{const l=on(n);return{l,n:l.length,k:l.filter(t=>isDone(t,n)).length}};
+const rep=t=>({daily:'Every day',weekly:(t.days||[]).length===7?'Every day':(t.days||[]).map(d=>WD[d-1]).join(', '),interval:'Every '+t.every+' days',monthly:'Monthly, on day '+P(parse(t.start)).d,quarterly:'Every quarter, from '+nice(parse(t.start)),once:'Once, '+nice(parse(t.start))})[t.freq]||'';
+const nice=n=>{const p=P(n);return p.d+' '+MN[p.m]};
+const range=()=>{const p=P(sel);if(view==='week')return[clamp(sel-p.w),clamp(sel-p.w+6)];if(view==='month')return[num(2027,p.m,1),num(2027,p.m+1,0)];
+ if(view==='quarter'){const q=p.m-p.m%3;return[num(2027,q,1),num(2027,q+3,0)]}return[A,Z]};
+const cls=(n,c)=>(P(n).w===6?' su':'')+(c.n&&c.k===c.n?' all':c.k?' some':'')+(n===sel?' sel':'')+(n===now()?' now':'');
+const lab=(n,c)=>esc(WD[P(n).w]+' '+nice(n)+', '+c.k+' of '+c.n+' done');
+const safe=u=>/^https:\/\/[^\s]+$/i.test(u||'');
+const link=t=>agents.filter(a=>a.task===t.id&&safe(a.url)).map(a=>`<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener" data-k="g${esc(a.id)}" aria-label="Open ${esc(a.title)}">Open</a>`).join('');
+const row=(t,n)=>`<li><label><input type="checkbox" data-t="${esc(t.id)}" data-n="${n}" data-k="c${n}${esc(t.id)}"${isDone(t,n)?' checked':''}><span><em>${esc(t.title)}</em>${view==='week'?'':`<small>${esc(rep(t))}</small>`}</span></label>${link(t)}<button class="e" data-e="${esc(t.id)}" data-k="e${n}${esc(t.id)}" aria-label="Edit ${esc(t.title)}">Edit</button></li>`;
+const pad=m=>'<div></div>'.repeat(P(num(2027,m,1)).w),days=m=>Array.from({length:last(m)},(_,i)=>num(2027,m,i+1));
+const mini=m=>`<section><h2><button data-m="${m}" data-k="m${m}">${MN[m]}</button></h2><div class="g">${pad(m)}${days(m).map(n=>{const c=cnt(n);return`<button class="m${cls(n,c)}" data-d="${n}" data-k="d${n}" aria-label="${lab(n,c)}">${P(n).d}</button>`}).join('')}</div></section>`;
+
+function render(){
+ const f=document.activeElement?.dataset?.k,p=P(sel),[a,z]=range();
+ $('ttl').textContent=view==='year'?'2027':view==='week'?(P(a).m===P(z).m?P(a).d:P(a).d+' '+MN[P(a).m].slice(0,3))+' to '+P(z).d+' '+MN[P(z).m].slice(0,3)+' 2027':view==='quarter'?'Quarter '+(p.m/3+1|0)+', 2027':MN[p.m]+' 2027';
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ $('prev').disabled=a<=A;$('next').disabled=z>=Z;$('prev').style.opacity=a<=A?.4:1;$('next').style.opacity=z>=Z?.4:1;
+ $('main').classList.toggle('full',view==='week');
+ let h='';
+ if(view==='month')h=`<div class="g">${WD.map(d=>`<div class="dn">${d.slice(0,3)}</div>`).join('')}${pad(p.m).replace(/<div>/g,'<div class="c">')}${days(p.m).map(n=>{const c=cnt(n),x=c.l.filter(t=>t.freq!=='daily');
+  return`<button class="c${cls(n,c)}" data-d="${n}" data-k="d${n}" aria-label="${lab(n,c)}"><b>${P(n).d}</b>${x.slice(0,x.length>3?2:3).map(t=>`<span>${isDone(t,n)?`<s>${esc(t.title)}</s>`:esc(t.title)}</span>`).join('')}${x.length>3?`<span>+${x.length-2} more</span>`:''}${c.n?`<i>${c.k}/${c.n}</i>`:''}</button>`}).join('')}</div>`;
+ else if(view==='week'){for(let n=a;n<=z;n++){const c=cnt(n);h+=`<section class="${P(n).w===6?'su m2':''}"><h2><small>${WD[P(n).w]}</small>${P(n).d}</h2><ul>${c.l.map(t=>row(t,n)).join('')||'<li class="em">Nothing due</li>'}</ul></section>`}h=`<div class="wk">${h}</div>`}
+ else{const s=view==='year'?0:p.m-p.m%3;h=`<div class="ms">${Array.from({length:view==='year'?12:3},(_,i)=>mini(s+i)).join('')}</div>`}
+ $('cal').innerHTML=h;
+ const c=cnt(sel);$('dh').textContent=WD[p.w]+' '+nice(sel);$('dp').textContent=c.n?c.k===c.n?'All '+c.n+' done':c.k+' of '+c.n+' done':'';$('db').style.width=(c.n?c.k/c.n*100:0)+'%';
+ $('dl').innerHTML=c.l.map(t=>row(t,sel)).join('')||'<li class="em">Nothing due this day.</li>';
+ $('al').innerHTML=agents.map(a=>`<li><div>${safe(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener" data-k="o${esc(a.id)}">${esc(a.title)}</a>`:esc(a.title)}<small>${esc(a.note||'')}</small></div><button class="e" data-a="${esc(a.id)}" data-k="a${esc(a.id)}" aria-label="Edit ${esc(a.title)}">Edit</button></li>`).join('')||(ok.a?'<li class="em">No agent links yet.</li>':'');
+ $('ah').textContent='All tasks, '+({week:'this week',month:MN[p.m],quarter:'quarter '+(p.m/3+1|0),year:'2027'})[view];
+ $('tl').innerHTML=tasks.map(t=>{let d=0,k=0;for(let n=a;n<=z;n++){const x=isDone(t,n);if(x||due(t,n))d++;if(x)k++}
+  return`<li><span><em>${esc(t.title)}</em><small>${esc(rep(t))}${t.end?', until '+nice(parse(t.end)):''}</small></span><div class="pr"><div style="width:${d?k/d*100:0}%"></div></div><span>${d?k+' of '+d:'Not due'}</span><button class="e" data-e="${esc(t.id)}" data-k="l${esc(t.id)}" aria-label="Edit ${esc(t.title)}">Edit</button></li>`}).join('')||(ok.t?'<li class="em">No tasks yet. Use Add task to create your first one.</li>':'');
+ if(f)document.querySelector(`[data-k="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
+}
+const sort=()=>{const o=['daily','weekly','interval','monthly','quarterly','once'];tasks.sort((a,b)=>o.indexOf(a.freq)-o.indexOf(b.freq)||(a.order||0)-(b.order||0))};
+const apply=()=>{
+ if(raw.t){const keep=tasks.filter(t=>pend['tasks/'+t.id]);tasks=raw.t.docs.filter(d=>!pend['tasks/'+d.id]).map(d=>({...d.data(),id:d.id})).filter(t=>t.title&&t.start).concat(keep);sort()}
+ if(raw.a)agents=raw.a.docs.filter(d=>!pend['agents/'+d.id]).map(d=>({...d.data(),id:d.id})).concat(agents.filter(a=>pend['agents/'+a.id])).sort((a,b)=>(a.order||0)-(b.order||0));
+ if(raw.d)for(const d of raw.d.docs)if(!pend['done/'+d.id]){done[d.id]={...d.data()};exists[d.id]=true}
+ render()};
+function toast(s,u){clearTimeout(tm);$('tt').textContent=s;undoT=u||null;$('undo').hidden=!u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,u?9000:5000)}
+// one write at a time per document; the screen updates first
+function write(path,fn){pend[path]=(pend[path]||0)+1;
+ const run=()=>fn().catch(e=>{if(e?.code!=='unavailable')throw e;return new Promise(r=>setTimeout(r,600+Math.random()*600)).then(fn)});
+ chain[path]=(chain[path]||Promise.resolve()).then(run).catch(e=>toast(e?.code==='quota_exceeded'?'Storage is full, so that was not saved.':'That was not saved. Check your connection and try again.')).then(()=>{if(!--pend[path])apply()})}
+const can=()=>{if(db&&ok.t&&ok.d&&ok.a)return true;toast('Your saved tasks have not loaded yet, so nothing can be changed.');render();return false};
+const put=t=>{const{id,...d}=t;tasks=tasks.filter(x=>x.id!==id).concat(t);sort();write('tasks/'+id,()=>db.doc('tasks/'+id).set(d));render()};
+function tick(id,n,v){if(!can())return;const t=tasks.find(x=>x.id===id);if(!t)return;const m=mk(n),k=key(t,n);(done[m]=done[m]||{})[k]=v;
+ write('done/'+m,async()=>{const r=db.doc('done/'+m);if(exists[m])await r.update({[k]:v});else{await r.set({...done[m]});exists[m]=true}});render()}
+const nid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+$('dy').innerHTML=WD.map((d,i)=>`<label><input type="checkbox" id="w${i+1}" aria-label="${d}">${d.slice(0,3)}</label>`).join('');
+const vals=()=>({t:$('ft').value,r:$('fr').value,n:$('fn').value,s:$('fs').value,e:$('fe').value,d:[1,2,3,4,5,6,7].filter(i=>$('w'+i).checked)});
+const sync=()=>{const r=$('fr').value;$('wd').hidden=r!=='weekly';$('wn').hidden=r!=='interval';$('we').hidden=r==='once';$('sl').textContent=r==='once'?'Date':'Starts'};
+function open(id,v){edit=id;const t=tasks.find(x=>x.id===id);v=v||(t?{t:t.title,r:t.freq,n:t.every||15,s:t.start,e:t.end||'',d:t.days||[]}:{t:'',r:'daily',n:15,s:iso(sel),e:'',d:[P(sel).w+1]});
+ $('fh').textContent=id?'Edit task':'Add task';$('del').hidden=!id;$('err').textContent='';$('ft').value=v.t;$('fr').value=v.r;$('fn').value=v.n;$('fs').value=v.s;$('fe').value=v.e;for(let i=1;i<8;i++)$('w'+i).checked=v.d.includes(i);sync();if(!$('dlg').open)$('dlg').showModal();$('ft').focus()}
+$('fr').onchange=sync;$('can').onclick=()=>$('dlg').close();$('add').onclick=()=>open(null);
+$('f').onsubmit=e=>{e.preventDefault();const v=vals(),bad=m=>$('err').textContent=m,n=Number(v.n),in27=s=>/^2027-/.test(s);
+ if(!v.t.trim())return bad('Give the task a name.');if(v.r==='weekly'&&!v.d.length)return bad('Choose at least one day.');
+ if(v.r==='interval'&&!(Number.isInteger(n)&&n>1&&n<181))return bad('Enter a whole number of days from 2 to 180.');
+ if(!in27(v.s))return bad('Choose a date in 2027.');if(v.r!=='once'&&v.e&&(!in27(v.e)||v.e<v.s))return bad('The end date must be in 2027, after the start.');
+ if(!can())return bad('Your saved tasks have not loaded yet. Try again in a moment.');
+ const old=tasks.find(x=>x.id===edit),t={id:edit||nid(),title:v.t.trim(),freq:v.r,start:v.s,order:old?.order??Date.now()};
+ if(v.r==='weekly')t.days=v.d;if(v.r==='interval')t.every=n;if(v.r!=='once'&&v.e)t.end=v.e;
+ $('dlg').close();put(t);toast(edit?'Task updated':'Task added')};
+$('del').onclick=()=>{if(!can())return;const t=tasks.find(x=>x.id===edit);$('dlg').close();if(!t)return;tasks=tasks.filter(x=>x!==t);write('tasks/'+t.id,()=>db.doc('tasks/'+t.id).delete());render();toast('Deleted '+t.title,()=>put(t))};
+const putA=a=>{const{id,...d}=a;agents=agents.filter(x=>x.id!==id).concat(a).sort((x,y)=>(x.order||0)-(y.order||0));write('agents/'+id,()=>db.doc('agents/'+id).set(d));render()};
+const av=()=>({n:$('an').value,u:$('au').value,o:$('ao').value,t:$('at').value});
+function openA(id,v){aid=id;const a=agents.find(x=>x.id===id);v=v||{n:a?.title||'',u:a?.url||'',o:a?.note||'',t:a?.task||''};
+ $('at').innerHTML='<option value="">None</option>'+tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')+(v.t&&!tasks.some(t=>t.id===v.t)?`<option value="${esc(v.t)}">Current task</option>`:'');
+ $('ath').textContent=id?'Edit agent link':'Add agent link';$('ax').hidden=!id;$('ae').textContent='';$('an').value=v.n;$('au').value=v.u;$('ao').value=v.o;$('at').value=v.t;if(!$('ad').open)$('ad').showModal();$('an').focus()}
+$('aa').onclick=()=>openA(null);$('ac').onclick=()=>$('ad').close();
+$('af').onsubmit=e=>{e.preventDefault();const v=av(),bad=m=>$('ae').textContent=m;let u=v.u.trim();if(u&&!/^[a-z]+:/i.test(u))u='https://'+u;
+ if(!v.n.trim())return bad('Give the agent a name.');if(!safe(u))return bad('Paste a full link that starts with https://');
+ if(!can())return bad('Your saved data has not loaded yet. Try again in a moment.');
+ const old=agents.find(x=>x.id===aid);$('ad').close();putA({id:aid||nid(),title:v.n.trim(),url:u,note:v.o.trim(),task:v.t,order:old?.order??Date.now()});toast(aid?'Agent link updated':'Agent link added')};
+$('ax').onclick=()=>{if(!can())return;const a=agents.find(x=>x.id===aid);$('ad').close();if(!a)return;agents=agents.filter(x=>x!==a);write('agents/'+a.id,()=>db.doc('agents/'+a.id).delete());render();toast('Deleted '+a.title,()=>putA(a))};
+$('undo').onclick=()=>{if(undoT)undoT();$('toast').hidden=true};
+$('qf').onsubmit=e=>{e.preventDefault();const s=$('q').value.trim();if(!s||!can())return;$('q').value='';put({id:nid(),title:s,freq:'once',start:iso(sel),order:Date.now()})};
+const go=d=>{const p=P(sel);if(view==='week')sel=clamp(sel+7*d);else{const k=view==='month'?1:view==='quarter'?3:12,m=p.m+k*d;if(m<0||m>11)return;sel=num(2027,m,Math.min(p.d,last(m)))}render()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('today').onclick=()=>{sel=clamp(now());render();if(now()<A)toast('2027 has not started yet. Showing 1 January.')};
+$('views').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;try{localStorage.setItem('cal-view',v)}catch{}render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-e],[data-m],[data-a]');if(!b)return;const d=b.dataset;
+ if(d.a)openA(d.a);else if(d.e)open(d.e);else if(d.d){sel=+d.d;render()}else{sel=num(2027,+d.m,1);view='month';render()}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.t)tick(d.t,+d.n,e.target.checked)});
+$('cal').addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!s||!e.target.dataset.d)return;e.preventDefault();sel=clamp(+e.target.dataset.d+s);render();document.querySelector(`[data-k="d${sel}"]`)?.focus()});
+
+const note=s=>{$('note').hidden=!s;$('notet').textContent=s};
+const K='simran-planner:',COL=['tasks','done','agents','goals','jobs','docs','notes'],subs={};
+const get=c=>{try{const v=JSON.parse(localStorage.getItem(K+c));return v&&typeof v==='object'?v:{}}catch{return{}}};
+const snap=c=>{const o=get(c);return{metadata:{fromCache:false},docs:Object.keys(o).map(id=>({id,data:()=>o[id]}))}};
+const fire=c=>subs[c]?.(snap(c));
+const save=(c,f)=>{const o=get(c);f(o);try{localStorage.setItem(K+c,JSON.stringify(o));localStorage.setItem(K+'open','1')}catch{throw{code:'quota_exceeded'}}fire(c)};
+const store={collection:c=>{const o={limit:()=>o,onSnapshot:n=>{subs[c]=n;n(snap(c))}};return o},
+ doc:p=>{const[c,i]=p.split('/');return{set:async d=>save(c,o=>o[i]=d),update:async d=>save(c,o=>o[i]={...o[i],...d}),delete:async()=>save(c,o=>delete o[i])}}};
+addEventListener('storage',e=>{if(e.key?.startsWith(K)){const c=e.key.slice(K.length);if(c==='open')show();else fire(c)}});
+
+// goals, applications and documents share one form
+const X={goals:[],jobs:[],docs:[]},PER=['Whole year','Quarter 1','Quarter 2','Quarter 3','Quarter 4'],ST=['Saved','Applied','Interview','Offer','Closed'],
+F={goals:['goal',[['title','Goal'],['per','For',PER]]],
+ jobs:['application',[['title','Role'],['co','Company'],['st','Status',ST],['url','Job link (optional)','url'],['date','Next step on (optional)','date'],['note','Notes (optional)']]],
+ docs:['document',[['title','Name'],['url','Link','url'],['note','What it is (optional)']]]};
+let xc,xi;
+const ed=(c,x)=>`<button class="e" data-x="${c}" data-i="${esc(x.id)}" aria-label="Edit ${esc(x.title)}">Edit</button>`,
+ nm=x=>safe(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:`<em>${esc(x.title)}</em>`;
+function lists(){
+ $('gl').innerHTML=PER.map(p=>{const l=X.goals.filter(g=>g.per===p);return`<div><h3>${p}</h3><ul>${l.map(g=>`<li><label><input type="checkbox" data-goal="${esc(g.id)}"${g.done?' checked':''}><span><em>${esc(g.title)}</em></span></label>${ed('goals',g)}</li>`).join('')||'<li class="em">No goals yet</li>'}</ul></div>`}).join('');
+ $('jc').innerHTML=X.jobs.length?ST.map(k=>`<span><b>${X.jobs.filter(j=>j.st===k).length}</b> ${k}</span>`).join(''):'';
+ $('jl').innerHTML=X.jobs.map(j=>`<li><span>${nm(j)}<small>${esc([j.co,j.note].filter(Boolean).join('. '))}</small></span><span>${esc(j.st)}${/^\d{4}-\d\d-\d\d$/.test(j.date||'')?`<small>Next step ${nice(parse(j.date))}</small>`:''}</span>${ed('jobs',j)}</li>`).join('')||'<li class="em" style="display:block">No applications yet. Add each role you save or apply to, and track it here.</li>';
+ $('dcl').innerHTML=X.docs.map(d=>`<li><div>${nm(d)}<small>${esc(d.note||'')}</small></div>${ed('docs',d)}</li>`).join('')||'<li class="em">No documents yet</li>'}
+function openX(c,i){xc=c;xi=i||null;const v=X[c].find(x=>x.id===i)||{};$('xh').textContent=(i?'Edit ':'Add ')+F[c][0];$('xx').hidden=!i;$('xe').textContent='';
+ $('xi').innerHTML=F[c][1].map(([k,l,t])=>`<label class="l">${l}${Array.isArray(t)?`<select id="x-${k}">${t.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="x-${k}" type="${t||'text'}" maxlength="500" autocomplete="off">`}</label>`).join('');
+ for(const[k]of F[c][1])if(v[k])$('x-'+k).value=v[k];$('xd').showModal()}
+$('xf').onsubmit=e=>{e.preventDefault();const d={...(X[xc].find(x=>x.id===xi)||{order:Date.now()})};delete d.id;for(const[k]of F[xc][1])d[k]=$('x-'+k).value.trim();
+ if(!d.title)return $('xe').textContent='Fill in the first box.';if(d.url&&!/^[a-z]+:/i.test(d.url))d.url='https://'+d.url;
+ if(d.url&&!safe(d.url)||xc==='docs'&&!d.url)return $('xe').textContent='Paste a full link that starts with https://';
+ const p=xc+'/'+(xi||nid());$('xd').close();write(p,()=>db.doc(p).set(d));toast('Saved')};
+$('xc').onclick=()=>$('xd').close();
+$('xx').onclick=()=>{const p=xc+'/'+xi,{id,...d}=X[xc].find(x=>x.id===xi);$('xd').close();write(p,()=>db.doc(p).delete());toast('Deleted '+d.title,()=>write(p,()=>db.doc(p).set(d)))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)openX(b.dataset.x,b.dataset.i)});
+document.addEventListener('change',e=>{const i=e.target.dataset.goal;if(i){const v=e.target.checked;write('goals/'+i,()=>db.doc('goals/'+i).update({done:v}))}});
+let nt,nd=false;const keep=()=>{clearTimeout(nt);if(!nd)return;nd=false;const t=$('nt').value;write('notes/main',()=>db.doc('notes/main').set({text:t}))};
+$('nt').oninput=()=>{nd=true;clearTimeout(nt);nt=setTimeout(keep,400)};$('nt').onblur=keep;addEventListener('pagehide',keep);
+
+const dump=()=>Object.fromEntries(COL.map(c=>[c,get(c)]));
+const fill=d=>{for(const c of COL)localStorage.setItem(K+c,JSON.stringify(d[c]||{}));localStorage.setItem(K+'open','1');for(const k in done)delete done[k];for(const k in exists)delete exists[k];COL.forEach(fire);show()};
+$('exp').onclick=()=>{keep();const u=URL.createObjectURL(new Blob([JSON.stringify({planner:2027,...dump()},null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='planner-backup-'+iso(now())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Backup downloaded')};
+$('imp').onclick=$('ul').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text());if(d.planner!==2027||COL.some(c=>d[c]&&(typeof d[c]!=='object'||Array.isArray(d[c]))))throw 0}catch{const m='That is not a planner backup file, so nothing changed.';$('ue').textContent=m;return toast(m)}
+ const old=dump(),had=!$('ud').open;try{fill(d)}catch{try{fill(old)}catch{}return toast('This browser could not save the file.')}$('ud').close();toast('Planner loaded',had?()=>fill(old):null)};
+$('unlock').onclick=()=>{$('ue').textContent='';$('ud').showModal()};
+$('uf').onclick=()=>{try{localStorage.setItem(K+'open','1');$('ud').close();show()}catch{$('ue').textContent='This browser is blocking saved data, so the planner can’t be used here.'}};
+// visitors see only the introduction; the planner opens where it has been loaded
+function show(){let o=null;try{o=localStorage.getItem(K+'open')}catch{}document.body.className=o?'open':'shut';if(o)$('toast').before($('about'))}
+{const top=[4,3,3,2,2,1,0];let h='';for(let i=0;i<35;i++){const x=i%7,y=i/7|0,d=i-3;h+=`<rect class="${y>=top[x]?'f':'o'}" x="${x*50+3}" y="${y*50+3}" width="44" height="44" rx="5"/><text x="${x*50+10}" y="${y*50+20}">${d>0&&d<32?d:''}</text>`}$('art').innerHTML=h}
+note('');db=store;ok.t=ok.d=ok.a=true;try{const v=localStorage.getItem('cal-view');if(['week','month','quarter','year'].includes(v))view=v}catch{}
+for(const[c,k]of[['tasks','t'],['done','d'],['agents','a']])db.collection(c).onSnapshot(s=>{raw[k]=s;apply()});
+for(const c in X)db.collection(c).onSnapshot(s=>{X[c]=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.title).sort((a,b)=>(a.order||0)-(b.order||0));lists()});
+db.collection('notes').onSnapshot(s=>{if(document.activeElement!==$('nt'))$('nt').value=s.docs[0]?.data().text||''});show();
+}
+</script></body></html>
